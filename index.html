@@ -1,0 +1,2050 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Профессиональная косметика для домашнего ухода. Результаты салона — в домашних условиях. Каталог продукции, доставка по России.">
+  <meta property="og:title" content="Косметика Janssen — профессиональный уход дома">
+  <meta property="og:description" content="Немецкая профессиональная косметика. Сертифицированные формулы. Доставка по всей России.">
+  <meta property="og:image" content="https://janssencosmetics.ru/upload/iblock/43c/px0pi0wmhhrnvnxdkjq2muf9dicvdi7k.png">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#1a1a2e">
+  <title>Janssen Cosmetics — профессиональная косметика для домашнего ухода</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --c-primary: #1a1a2e;
+      --c-accent: #c8a96e;
+      --c-ozon: #005BFF;
+      --c-ozon-hover: #0047cc;
+      --c-light: #f9f6f1;
+      --c-white: #ffffff;
+      --c-text: #333333;
+      --c-muted: #777777;
+      --c-border: #e0d9d0;
+      --c-sale: #e53935;
+      --radius: 8px;
+      --shadow: 0 4px 20px rgba(0,0,0,0.08);
+      --transition: 0.25s ease;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', 'Segoe UI', Arial, sans-serif; color: var(--c-text); background: var(--c-white); line-height: 1.6; }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    ul { list-style: none; }
+    input, textarea, button { font-family: inherit; }
+
+    /* ===== UTILITY ===== */
+    .container { max-width: 1240px; margin: 0 auto; padding: 0 20px; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 24px; border-radius: var(--radius); font-size: 15px; font-weight: 600; cursor: pointer; transition: var(--transition); border: none; }
+    .btn-primary { background: var(--c-primary); color: var(--c-white); }
+    .btn-primary:hover { background: #2d2d4e; transform: translateY(-1px); }
+    .btn-outline { background: transparent; color: var(--c-primary); border: 2px solid var(--c-primary); }
+    .btn-outline:hover { background: var(--c-primary); color: var(--c-white); }
+    .btn-ozon { background: var(--c-ozon); color: var(--c-white); border-radius: 25px; padding: 11px 22px; font-size: 14px; }
+    .btn-ozon:hover { background: var(--c-ozon-hover); transform: translateY(-1px); box-shadow: 0 6px 18px rgba(0,91,255,0.35); }
+    .section-title { font-size: clamp(24px, 4vw, 36px); font-weight: 700; color: var(--c-primary); margin-bottom: 12px; }
+    .section-subtitle { color: var(--c-muted); font-size: 16px; margin-bottom: 40px; }
+    .tag { display: inline-block; background: var(--c-accent); color: var(--c-white); font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 20px; letter-spacing: 0.5px; text-transform: uppercase; }
+
+    /* ===== TOPBAR — скрыт, интегрирован в хедер ===== */
+    #topbar { display: none; }
+
+    /* ===== HEADER ===== */
+    #header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      background: var(--c-primary);
+      box-shadow: 0 2px 16px rgba(0,0,0,0.18);
+      transition: background 0.4s ease, box-shadow 0.4s ease;
+    }
+    #header.scrolled {
+      background: var(--c-primary);
+      box-shadow: 0 2px 20px rgba(0,0,0,0.22);
+    }
+    .header-inner {
+      display: flex; align-items: center; justify-content: space-between; gap: 20px;
+      height: 76px; padding: 0 48px; max-width: 1340px; margin: 0 auto;
+    }
+    /* Logo */
+    .logo { display: flex; align-items: center; gap: 11px; }
+    .logo-mark {
+      width: 40px; height: 40px; border-radius: 50%;
+      border: 1.5px solid rgba(200,169,110,0.65);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      transition: border-color var(--transition);
+    }
+    #header.scrolled .logo-mark { border-color: rgba(200,169,110,0.8); }
+    .logo-mark span { color: var(--c-accent); font-family:'Inter',sans-serif; font-weight:700; font-size:13px; letter-spacing:0.5px; }
+    .logo-text strong {
+      display: block; font-family:'Inter',sans-serif; font-size:17px; font-weight:700;
+      letter-spacing:0.13em; color:#fff;
+    }
+    .logo-text span { display: none; }
+    /* Nav */
+    #nav ul { display: flex; gap: 2px; flex-wrap: wrap; }
+    #nav a {
+      font-family:'Inter',sans-serif; font-size:13px; font-weight:400;
+      letter-spacing:0.03em; padding: 8px 14px; border-radius: 6px;
+      color: rgba(255,255,255,0.82); transition: color 0.25s;
+      position: relative;
+    }
+    #nav a:hover { color: #fff; }
+    #nav a::after {
+      content:''; position:absolute; bottom:4px; left:14px; right:14px; height:1.5px;
+      background:var(--c-accent); transform:scaleX(0); transform-origin:left;
+      transition:transform 0.28s cubic-bezier(0.22,1,0.36,1); border-radius:2px;
+    }
+    #nav a:hover::after, #nav a.active::after { transform:scaleX(1); }
+    #nav a.active { color:#fff; font-weight:600; }
+    /* Header actions */
+    .header-actions { display: flex; align-items: center; gap: 14px; flex-shrink: 0; }
+    .header-phones { text-align: right; }
+    .header-phones a {
+      display: block; font-family:'Inter',sans-serif; font-weight:600; font-size:13px;
+      color: rgba(255,255,255,0.85); transition: color var(--transition);
+      letter-spacing:0.02em;
+    }
+    .header-phones a:hover { color: var(--c-accent); }
+    .header-cta {
+      background: var(--c-accent); color: #0d0d0d;
+      padding: 10px 22px; border-radius: 50px;
+      font-family:'Inter',sans-serif; font-size:13px; font-weight:600;
+      display:inline-flex; align-items:center; gap:6px;
+      transition: background 0.25s, transform 0.2s; flex-shrink:0;
+    }
+    .header-cta:hover { background: #b89558; transform:translateY(-1px); }
+    .burger { display:none; flex-direction:column; gap:5px; cursor:pointer; padding:6px; }
+    .burger span {
+      display:block; width:24px; height:1.5px;
+      background:#fff; transition: var(--transition); border-radius:2px;
+    }
+
+    /* ===== HEADER ANIMATIONS ===== */
+    @keyframes hdrReveal { from{opacity:0;transform:translateY(-20px)} to{opacity:1;transform:translateY(0)} }
+    #header { animation: hdrReveal 0.7s 0.1s cubic-bezier(0.22,1,0.36,1) both; }
+    .logo { animation: hdrReveal 0.6s 0.25s cubic-bezier(0.22,1,0.36,1) both; }
+    .logo:hover .logo-mark { transform: scale(1.08); }
+    .logo-mark { transition: transform var(--transition); }
+    .burger span { transition: transform 0.3s ease, opacity 0.3s ease, background 0.3s; }
+    .burger.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+    .burger.open span:nth-child(2) { opacity:0; transform:scaleX(0); }
+    .burger.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+    /* Mobile nav */
+    @media (max-width: 960px) {
+      .header-inner { padding: 0 24px; }
+      #nav {
+        display: none; position: absolute; top: 100%; left: 0; right: 0;
+        background: rgba(255,255,255,0.98); backdrop-filter: blur(20px);
+        border-top: 1px solid var(--c-border); padding: 16px 24px;
+        box-shadow: 0 12px 32px rgba(0,0,0,0.1); z-index: 200;
+      }
+      #nav.open { display: block; }
+      #nav ul { flex-direction: column; gap: 2px; }
+      #nav a { display: block; padding: 11px 16px; color: #333 !important; }
+      .burger { display: flex; }
+      .header-phones { display: none; }
+    }
+    @media (max-width: 480px) {
+      .header-cta span { display: none; }
+    }
+
+    /* ===== HERO ===== */
+    @keyframes heroBannerIn {
+      from { opacity:0; transform:scale(1.03); }
+      to   { opacity:1; transform:scale(1); }
+    }
+    @keyframes heroCTAIn {
+      from { opacity:0; transform:translateY(20px); }
+      to   { opacity:1; transform:translateY(0); }
+    }
+    #hero {
+      background: #dce9f2;
+      padding-top: 76px; /* высота прозрачного хедера */
+    }
+    /* Баннер Janssen — официальное фото */
+    .hero-banner-wrap {
+      width: 100%; line-height: 0;
+      animation: heroBannerIn 0.9s cubic-bezier(0.22,1,0.36,1) both;
+    }
+    .hero-banner-img {
+      width: 100%; height: auto; display: block;
+      max-height: 420px; object-fit: cover; object-position: center;
+    }
+    /* Полоса с кнопками */
+    .hero-cta-strip {
+      background: var(--c-primary);
+      padding: 28px 48px;
+      display: flex; gap: 16px; flex-wrap: wrap;
+      justify-content: center; align-items: center;
+      animation: heroCTAIn 0.7s 0.5s cubic-bezier(0.22,1,0.36,1) both;
+    }
+    .btn-hero-gold {
+      background: var(--c-accent); color: #0d0d0d;
+      padding: 14px 34px; border-radius: 50px;
+      font-family:'Inter',sans-serif; font-size:14px; font-weight:600;
+      letter-spacing:0.03em;
+      display:inline-flex; align-items:center; gap:8px;
+      transition: background 0.25s, transform 0.2s;
+    }
+    .btn-hero-gold:hover { background:#b89558; transform:translateY(-2px); }
+    .btn-hero-outline {
+      background: transparent; color: rgba(255,255,255,0.85);
+      padding: 13px 32px; border-radius: 50px;
+      border: 1px solid rgba(255,255,255,0.3);
+      font-family:'Inter',sans-serif; font-size:14px; font-weight:300;
+      letter-spacing:0.03em;
+      display:inline-flex; align-items:center; gap:8px;
+      transition: border-color 0.25s, color 0.25s;
+    }
+    .btn-hero-outline:hover { border-color:rgba(255,255,255,0.75); color:#fff; }
+    .btn-hero-ozon {
+      background: var(--c-ozon); color:#fff;
+      padding: 14px 28px; border-radius: 50px;
+      font-family:'Inter',sans-serif; font-size:14px; font-weight:600;
+      display:inline-flex; align-items:center; gap:8px;
+      transition: background 0.25s, transform 0.2s;
+    }
+    .btn-hero-ozon:hover { background:var(--c-ozon-hover); transform:translateY(-2px); }
+    /* Адаптив */
+    @media (max-width: 768px) {
+      .hero-banner-img { max-height: 260px; }
+      .hero-cta-strip { padding: 20px 24px; gap: 12px; }
+    }
+    @media (max-width: 480px) {
+      .hero-banner-img { max-height: 200px; }
+      .hero-cta-strip { flex-direction: column; align-items: stretch; }
+      .btn-hero-gold, .btn-hero-outline, .btn-hero-ozon { justify-content: center; }
+    }
+
+    /* ===== ABOUT ===== */
+    #about { padding: 80px 20px; background: var(--c-light); }
+    .about-inner { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+    .about-image { background: linear-gradient(135deg, var(--c-primary) 0%, #2d2d4e 100%); border-radius: 20px; aspect-ratio: 4/3; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 10px; color: var(--c-white); }
+    .about-image .big-num { font-size: 80px; font-weight: 800; color: var(--c-accent); line-height: 1; }
+    .about-image .big-label { font-size: 14px; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.7); }
+    .about-content .tag { margin-bottom: 16px; }
+    .about-content .section-title { margin-bottom: 16px; }
+    .about-content p { color: #555; line-height: 1.8; margin-bottom: 20px; }
+    .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 30px; }
+    .stat-item { background: var(--c-white); padding: 18px; border-radius: var(--radius); border-left: 3px solid var(--c-accent); }
+    .stat-num { font-size: 28px; font-weight: 800; color: var(--c-primary); }
+    .stat-label { font-size: 13px; color: var(--c-muted); margin-top: 4px; }
+    @media (max-width: 768px) {
+      .about-inner { grid-template-columns: 1fr; }
+    }
+
+    /* ===== CATALOG ===== */
+    #catalog { padding: 80px 20px; }
+    .catalog-header { max-width: 1240px; margin: 0 auto 40px; display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+    .catalog-filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 32px; max-width: 1240px; margin-left: auto; margin-right: auto; }
+    .filter-btn { padding: 8px 18px; border-radius: 20px; border: 1.5px solid var(--c-border); background: var(--c-white); font-size: 13px; cursor: pointer; transition: var(--transition); color: var(--c-text); font-weight: 500; }
+    .filter-btn:hover, .filter-btn.active { background: var(--c-primary); color: var(--c-white); border-color: var(--c-primary); }
+    .products-grid { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+    .product-card { background: var(--c-white); border: 1px solid var(--c-border); border-radius: 12px; overflow: hidden; transition: var(--transition); display: flex; flex-direction: column; }
+    .product-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.12); }
+    .product-img { aspect-ratio: 1/1; background: #f9f7f4; display: flex; align-items: center; justify-content: center; padding: 10px; position: relative; overflow: hidden; }
+    .product-img-inner { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+    .product-img-inner img { width:100%; height:100%; object-fit:contain; transition:transform 0.35s ease; }
+    .product-card:hover .product-img-inner img { transform:scale(1.06); }
+    .product-volume { font-size:11px; color:var(--c-muted); margin-bottom:8px; }
+    .product-badge { position: absolute; top: 12px; left: 12px; background: var(--c-sale); color: var(--c-white); font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 4px; }
+    .product-badge.new { background: var(--c-accent); }
+    .product-body { padding: 16px; flex: 1; display: flex; flex-direction: column; }
+    .product-cat { font-size: 11px; color: var(--c-muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
+    .product-name { font-size: 14px; font-weight: 600; color: var(--c-primary); line-height: 1.4; margin-bottom: 8px; flex: 1; }
+    .product-desc { font-size: 12px; color: var(--c-muted); line-height: 1.5; margin-bottom: 12px; }
+    .product-price-row { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
+    .product-price { font-size: 18px; font-weight: 800; color: var(--c-primary); }
+    .product-price-old { font-size: 13px; color: var(--c-muted); text-decoration: line-through; }
+    .product-price-sale { font-size: 12px; font-weight: 700; color: var(--c-sale); }
+    .product-btn { width: 100%; padding: 10px; border-radius: var(--radius); border: none; background: var(--c-primary); color: var(--c-white); font-size: 13px; font-weight: 600; cursor: pointer; transition: var(--transition); display: flex; align-items: center; justify-content: center; gap: 6px; }
+    .product-btn:hover { background: var(--c-accent); }
+    @media (max-width: 1200px) { .products-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 768px) { .products-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; } }
+    @media (max-width: 480px) { .products-grid { grid-template-columns: 1fr; } }
+
+    /* Load more */
+    .load-more-wrap { text-align: center; margin-top: 40px; max-width: 1240px; margin-left: auto; margin-right: auto; }
+
+    /* ===== REVIEWS ===== */
+    #reviews {
+      padding: 90px 20px;
+      background: var(--c-primary);
+      color: #fff;
+      overflow: hidden;
+      position: relative;
+    }
+    #reviews::before {
+      content: '\201C';
+      position: absolute; top: -20px; left: 50%; transform: translateX(-50%);
+      font-size: 280px; line-height: 1;
+      color: rgba(200,169,110,0.07);
+      font-family: Georgia, serif;
+      pointer-events: none;
+    }
+    .reviews-inner { max-width: 1240px; margin: 0 auto; position: relative; z-index: 1; }
+    .reviews-header { text-align: center; margin-bottom: 56px; }
+    .reviews-header .tag { background: rgba(200,169,110,0.2); color: var(--c-accent); margin-bottom: 14px; }
+    .reviews-header h2 { color: #fff; margin-bottom: 10px; }
+    .reviews-header p  { color: rgba(255,255,255,0.55); font-size: 16px; }
+
+    /* Сетка карточек */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+    .reviews-grid-bottom {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      max-width: 820px; margin: 0 auto;
+    }
+    .review-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 20px; padding: 28px 26px;
+      backdrop-filter: blur(8px);
+      transition: background 0.25s, transform 0.25s;
+      display: flex; flex-direction: column; gap: 18px;
+    }
+    .review-card:hover {
+      background: rgba(255,255,255,0.09);
+      transform: translateY(-4px);
+    }
+    /* Тип — клиент vs косметолог */
+    .review-card.cosmo {
+      border-color: rgba(200,169,110,0.25);
+      background: rgba(200,169,110,0.06);
+    }
+    .review-card.cosmo:hover { background: rgba(200,169,110,0.1); }
+
+    /* Шапка карточки: фото + имя */
+    .review-head { display: flex; align-items: center; gap: 14px; }
+    .review-avatar {
+      width: 56px; height: 56px; border-radius: 50%;
+      object-fit: cover; flex-shrink: 0;
+      border: 2px solid rgba(200,169,110,0.5);
+    }
+    .review-avatar-ph {
+      width: 56px; height: 56px; border-radius: 50%; flex-shrink: 0;
+      background: rgba(200,169,110,0.2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px;
+      border: 2px solid rgba(200,169,110,0.4);
+    }
+    .review-name {
+      font-family: 'Inter', sans-serif; font-size: 15px; font-weight: 600;
+      color: #fff; margin-bottom: 2px;
+    }
+    .review-role {
+      font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 300;
+      color: rgba(255,255,255,0.5); letter-spacing: 0.04em;
+    }
+    .review-role.gold { color: var(--c-accent); }
+
+    /* Звёзды */
+    .review-stars { color: var(--c-accent); font-size: 14px; letter-spacing: 2px; }
+
+    /* Текст отзыва */
+    .review-text {
+      font-family: 'Inter', sans-serif; font-size: 15px; font-weight: 300;
+      line-height: 1.75; color: rgba(255,255,255,0.75);
+      flex: 1;
+    }
+    .review-text em { font-style: italic; color: rgba(255,255,255,0.9); }
+
+    /* Продукт */
+    .review-product {
+      font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 500;
+      color: var(--c-accent); letter-spacing: 0.05em;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: 14px; margin-top: auto;
+    }
+
+    /* Адаптив */
+    @media (max-width: 900px) {
+      .reviews-grid { grid-template-columns: 1fr 1fr; }
+      .reviews-grid-bottom { grid-template-columns: 1fr; max-width: 480px; }
+    }
+    @media (max-width: 560px) {
+      .reviews-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ===== ANIMALS FUND ===== */
+    #animals {
+      padding: 90px 20px;
+      background: #fdf6ee;
+      overflow: hidden;
+    }
+    .animals-inner { max-width: 1240px; margin: 0 auto; }
+    .animals-top {
+      display: flex; flex-wrap: wrap; align-items: flex-end;
+      justify-content: space-between; gap: 24px; margin-bottom: 56px;
+    }
+    .animals-tag {
+      display: inline-block;
+      background: #fde8cc; color: #c47a1e;
+      font-size: 11px; font-weight: 600; letter-spacing: 0.14em;
+      text-transform: uppercase; padding: 5px 14px; border-radius: 20px;
+      margin-bottom: 14px;
+    }
+    .animals-title {
+      font-size: clamp(26px,3.5vw,42px); font-weight: 700;
+      color: #1a1a1a; line-height: 1.2; margin: 0 0 12px;
+    }
+    .animals-sub {
+      font-size: 16px; color: #666; line-height: 1.7; max-width: 560px;
+    }
+    .animals-counter-row {
+      display: flex; gap: 40px; flex-wrap: wrap;
+    }
+    .animals-counter-item { text-align: center; }
+    .animals-counter-num {
+      font-size: clamp(32px,4vw,52px); font-weight: 700;
+      color: #c47a1e; line-height: 1; display: block;
+    }
+    .animals-counter-label {
+      font-size: 13px; color: #888; margin-top: 4px; display: block;
+    }
+    .animals-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 28px;
+    }
+    .animal-card {
+      border-radius: 20px; overflow: hidden;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.07);
+      background: #fff;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .animal-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+    }
+    .animal-card-img {
+      width: 100%; height: 240px; object-fit: cover; display: block;
+    }
+    .animal-card-body { padding: 24px 26px 28px; }
+    .animal-card-icon {
+      width: 44px; height: 44px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 14px; font-size: 22px;
+    }
+    .animal-card-title {
+      font-size: 20px; font-weight: 700; color: #1a1a1a; margin-bottom: 8px;
+    }
+    .animal-card-text { font-size: 15px; color: #666; line-height: 1.65; }
+    .animals-cta {
+      margin-top: 48px; text-align: center;
+    }
+    .animals-cta p {
+      font-size: 18px; color: #444; margin-bottom: 22px;
+      font-style: italic;
+    }
+    .animals-cta-btns {
+      display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; margin-bottom: 18px;
+    }
+    .btn-animals {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: #c47a1e; color: #fff;
+      padding: 14px 32px; border-radius: 50px;
+      font-size: 15px; font-weight: 600; text-decoration: none;
+      transition: background 0.25s, transform 0.2s;
+      border: none; cursor: pointer;
+    }
+    .btn-animals:hover { background: #a8630e; transform: translateY(-2px); }
+    .btn-animals-shelter {
+      background: transparent;
+      border: 2px solid #c47a1e;
+      color: #c47a1e;
+    }
+    .btn-animals-shelter:hover { background: #fde8cc; color: #a8630e; border-color: #a8630e; }
+    .animals-shelter-hint {
+      font-size: 14px; color: #999; font-style: italic; margin-top: 0;
+    }
+    @keyframes countUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .animals-counter-num.visible {
+      animation: countUp 0.6s ease forwards;
+    }
+
+    /* ===== BENEFITS ===== */
+    #benefits { padding: 80px 20px; background: var(--c-primary); color: var(--c-white); }
+    .benefits-inner { max-width: 1240px; margin: 0 auto; }
+    .benefits-inner .section-title { color: var(--c-white); text-align: center; }
+    .benefits-inner .section-subtitle { color: rgba(255,255,255,0.65); text-align: center; }
+    .benefits-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; margin-top: 50px; }
+    .benefit-item { text-align: center; }
+    .benefit-icon { width: 70px; height: 70px; background: rgba(200,169,110,0.15); border: 1px solid rgba(200,169,110,0.3); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 18px; }
+    .benefit-icon svg { width: 30px; height: 30px; fill: var(--c-accent); }
+    .benefit-title { font-size: 16px; font-weight: 700; margin-bottom: 10px; color: var(--c-white); }
+    .benefit-text { font-size: 14px; color: rgba(255,255,255,0.65); line-height: 1.6; }
+    @media (max-width: 900px) { .benefits-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 480px) { .benefits-grid { grid-template-columns: 1fr; } }
+
+    /* ===== CERTS / TRUST ===== */
+    #trust { padding: 80px 20px; background: var(--c-light); }
+    .trust-inner { max-width: 1240px; margin: 0 auto; text-align: center; }
+    .cert-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 50px; }
+    .cert-card { background: var(--c-white); border-radius: 12px; padding: 30px 20px; border: 1px solid var(--c-border); }
+    .cert-icon { font-size: 40px; margin-bottom: 14px; }
+    .cert-title { font-weight: 700; font-size: 15px; color: var(--c-primary); margin-bottom: 8px; }
+    .cert-text { font-size: 13px; color: var(--c-muted); line-height: 1.6; }
+    .ozon-banner { margin-top: 50px; background: linear-gradient(135deg, #005BFF, #0047cc); border-radius: 16px; padding: 36px 40px; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+    .ozon-banner-text h3 { font-size: 22px; font-weight: 800; color: var(--c-white); margin-bottom: 8px; }
+    .ozon-banner-text p { color: rgba(255,255,255,0.8); font-size: 15px; }
+    .btn-ozon-lg { background: var(--c-white); color: var(--c-ozon); font-size: 16px; font-weight: 700; padding: 14px 32px; border-radius: 30px; display: inline-flex; align-items: center; gap: 10px; transition: var(--transition); flex-shrink: 0; }
+    .btn-ozon-lg:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.2); }
+    @media (max-width: 900px) { .cert-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 480px) { .cert-grid { grid-template-columns: 1fr; } .ozon-banner { text-align: center; justify-content: center; padding: 28px 20px; } }
+
+    /* ===== CONTACTS ===== */
+    #contacts { padding: 80px 20px; }
+    .contacts-inner { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; }
+    .contacts-info .section-title { margin-bottom: 28px; }
+    .contact-row { display: flex; gap: 16px; align-items: flex-start; margin-bottom: 24px; }
+    .contact-icon { width: 44px; height: 44px; background: var(--c-light); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .contact-icon svg { width: 20px; height: 20px; fill: var(--c-accent); }
+    .contact-label { font-size: 12px; color: var(--c-muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+    .contact-value { font-size: 16px; font-weight: 600; color: var(--c-primary); }
+    .contact-value a { color: var(--c-primary); transition: color var(--transition); }
+    .contact-value a:hover { color: var(--c-accent); }
+    .ozon-contact-block { margin-top: 30px; background: #e8f0ff; border: 1.5px solid #c0d5ff; border-radius: 12px; padding: 20px 24px; display: flex; align-items: center; gap: 16px; }
+    .ozon-contact-block .ozon-icon { font-size: 28px; }
+    .ozon-contact-block h4 { font-size: 15px; font-weight: 700; color: var(--c-ozon); margin-bottom: 4px; }
+    .ozon-contact-block p { font-size: 13px; color: #555; }
+    .ozon-contact-block a { color: var(--c-ozon); font-weight: 600; text-decoration: underline; }
+    /* Form */
+    .contacts-form h3 { font-size: 22px; font-weight: 700; color: var(--c-primary); margin-bottom: 24px; }
+    .form-group { margin-bottom: 18px; }
+    .form-group label { display: block; font-size: 13px; font-weight: 600; color: var(--c-text); margin-bottom: 6px; }
+    .form-group input, .form-group textarea, .form-group select { width: 100%; padding: 12px 16px; border: 1.5px solid var(--c-border); border-radius: var(--radius); font-size: 15px; color: var(--c-text); background: var(--c-white); transition: border-color var(--transition); }
+    .form-group input:focus, .form-group textarea:focus { outline: none; border-color: var(--c-accent); }
+    .form-group textarea { resize: vertical; min-height: 120px; }
+    .form-group .error { font-size: 12px; color: var(--c-sale); margin-top: 4px; display: none; }
+    .form-group.has-error input, .form-group.has-error textarea { border-color: var(--c-sale); }
+    .form-group.has-error .error { display: block; }
+    .form-submit-row { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .form-note { font-size: 12px; color: var(--c-muted); flex: 1; min-width: 180px; }
+    #form-success { display: none; background: #e8f5e9; border: 1px solid #81c784; color: #2e7d32; padding: 16px 20px; border-radius: var(--radius); margin-top: 16px; font-weight: 600; }
+    @media (max-width: 768px) { .contacts-inner { grid-template-columns: 1fr; } }
+
+    /* ===== FOOTER ===== */
+    #footer { background: var(--c-primary); color: rgba(255,255,255,0.75); padding: 60px 20px 30px; }
+    .footer-inner { max-width: 1240px; margin: 0 auto; }
+    .footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 48px; }
+    .footer-brand .logo-mark { width: 50px; height: 50px; margin-bottom: 16px; }
+    .footer-brand p { font-size: 14px; line-height: 1.7; margin-top: 12px; color: rgba(255,255,255,0.65); max-width: 300px; }
+    .footer-col h4 { font-size: 14px; font-weight: 700; color: var(--c-white); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 18px; }
+    .footer-col ul li { margin-bottom: 10px; }
+    .footer-col ul li a { font-size: 14px; color: rgba(255,255,255,0.65); transition: color var(--transition); }
+    .footer-col ul li a:hover { color: var(--c-accent); }
+    .footer-phones a { font-size: 15px; font-weight: 700; color: var(--c-white) !important; display: block; margin-bottom: 6px; }
+    .footer-social { display: flex; gap: 10px; margin-top: 20px; }
+    .social-icon { width: 40px; height: 40px; background: rgba(255,255,255,0.08); border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: var(--transition); color: rgba(255,255,255,0.75); }
+    .social-icon:hover { background: var(--c-accent); color: var(--c-white); transform: translateY(-2px); }
+    .social-icon svg { width: 18px; height: 18px; fill: currentColor; }
+    .footer-ozon { margin-top: 20px; }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; font-size: 13px; }
+    .footer-bottom a { color: rgba(255,255,255,0.6); }
+    .footer-bottom a:hover { color: var(--c-accent); }
+    @media (max-width: 900px) { .footer-top { grid-template-columns: 1fr 1fr; gap: 30px; } }
+    @media (max-width: 480px) { .footer-top { grid-template-columns: 1fr; } }
+
+    /* ===== FLOATING SOCIAL ===== */
+    #floating-social { position: fixed; right: 16px; top: 50%; transform: translateY(-50%); z-index: 999; display: flex; flex-direction: column; gap: 8px; }
+    .float-btn { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: var(--transition); box-shadow: 0 4px 14px rgba(0,0,0,0.2); }
+    .float-btn:hover { transform: scale(1.15); box-shadow: 0 6px 20px rgba(0,0,0,0.3); }
+    .float-btn svg { width: 20px; height: 20px; fill: var(--c-white); }
+    .float-inst { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+    .float-tg { background: #0088cc; }
+    .float-yt { background: #FF0000; }
+    .float-tt { background: #000000; }
+    .float-ozon { background: var(--c-ozon); }
+    @media (max-width: 480px) {
+      #floating-social { right: 8px; }
+      .float-btn { width: 38px; height: 38px; }
+      .float-btn svg { width: 17px; height: 17px; }
+    }
+
+    /* ===== MODAL ===== */
+    #modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 1000; align-items: center; justify-content: center; padding: 20px; }
+    #modal-overlay.open { display: flex; }
+    .modal-box { background: var(--c-white); border-radius: 16px; padding: 36px; max-width: 480px; width: 100%; position: relative; animation: fadeIn 0.2s ease; }
+    @keyframes fadeIn { from { opacity:0; transform: scale(0.95); } to { opacity:1; transform: scale(1); } }
+    .modal-close { position: absolute; top: 16px; right: 16px; background: none; border: none; font-size: 22px; cursor: pointer; color: var(--c-muted); line-height: 1; }
+    .modal-title { font-size: 22px; font-weight: 700; color: var(--c-primary); margin-bottom: 8px; }
+    .modal-product-name { font-size: 15px; color: var(--c-muted); margin-bottom: 24px; }
+
+    /* ===== SCROLLTOP ===== */
+    #scrolltop { position: fixed; bottom: 24px; right: 16px; width: 44px; height: 44px; background: var(--c-primary); color: var(--c-white); border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; opacity: 0; transition: var(--transition); z-index: 998; border: none; transform: translateY(10px); }
+    #scrolltop.visible { opacity: 1; transform: translateY(0); }
+    #scrolltop:hover { background: var(--c-accent); }
+
+    /* ===== CART ===== */
+    .cart-btn {
+      position: relative; background: none; border: none; cursor: pointer;
+      padding: 8px 10px; color: #fff; display: flex; align-items: center;
+      border-radius: 8px; transition: background 0.2s;
+    }
+    .cart-btn:hover { background: rgba(255,255,255,0.1); }
+    .cart-btn svg { width: 22px; height: 22px; fill: #fff; }
+    .cart-badge {
+      position: absolute; top: 2px; right: 2px;
+      background: var(--c-accent); color: #0d0d0d;
+      font-size: 10px; font-weight: 700; min-width: 17px; height: 17px;
+      border-radius: 10px; padding: 0 4px;
+      display: none; align-items: center; justify-content: center;
+      font-family: 'Inter', sans-serif;
+    }
+    .cart-badge.show { display: flex; }
+
+    /* Overlay */
+    #cart-overlay {
+      display: none; position: fixed; inset: 0;
+      background: rgba(0,0,0,0.55); z-index: 1001;
+      backdrop-filter: blur(2px);
+    }
+    #cart-overlay.open { display: block; }
+
+    /* Drawer */
+    #cart-drawer {
+      position: fixed; top: 0; right: 0; bottom: 0;
+      width: 440px; max-width: 100vw;
+      background: #fff; z-index: 1002;
+      transform: translateX(110%);
+      transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+      display: flex; flex-direction: column;
+      box-shadow: -8px 0 40px rgba(0,0,0,0.18);
+    }
+    #cart-drawer.open { transform: translateX(0); }
+
+    .cart-head {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 20px 24px; border-bottom: 1px solid var(--c-border);
+      flex-shrink: 0;
+    }
+    .cart-head h3 {
+      font-size: 20px; font-weight: 700; color: var(--c-primary);
+      display: flex; align-items: center; gap: 10px;
+    }
+    .cart-close {
+      background: none; border: none; cursor: pointer;
+      width: 36px; height: 36px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--c-muted); font-size: 20px; transition: background 0.2s;
+    }
+    .cart-close:hover { background: var(--c-light); color: var(--c-primary); }
+
+    /* Items list */
+    #cart-items {
+      flex: 1; overflow-y: auto; padding: 16px 24px;
+    }
+    #cart-empty {
+      flex: 1; display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      color: var(--c-muted); font-size: 15px; gap: 14px;
+      padding: 40px;
+    }
+    #cart-empty svg { opacity: 0.25; }
+
+    .cart-item {
+      display: grid; grid-template-columns: 68px 1fr auto;
+      gap: 14px; align-items: center;
+      padding: 14px 0; border-bottom: 1px solid var(--c-border);
+    }
+    .cart-item:last-child { border-bottom: none; }
+    .cart-item-img {
+      width: 68px; height: 68px; object-fit: contain;
+      border-radius: 8px; background: #f9f7f4; padding: 4px;
+    }
+    .cart-item-name {
+      font-size: 13px; font-weight: 600; color: var(--c-primary);
+      line-height: 1.4; margin-bottom: 3px;
+    }
+    .cart-item-vol { font-size: 11px; color: var(--c-muted); margin-bottom: 4px; }
+    .cart-item-price { font-size: 15px; font-weight: 700; color: var(--c-primary); }
+    .cart-item-unit { font-size: 11px; color: var(--c-muted); }
+
+    .cart-item-controls {
+      display: flex; flex-direction: column; align-items: flex-end; gap: 8px;
+    }
+    .qty-row { display: flex; align-items: center; gap: 6px; }
+    .qty-btn {
+      width: 28px; height: 28px; border-radius: 6px;
+      border: 1.5px solid var(--c-border); background: #fff;
+      font-size: 16px; cursor: pointer; display: flex;
+      align-items: center; justify-content: center; color: var(--c-primary);
+      transition: background 0.15s, border-color 0.15s;
+      line-height: 1;
+    }
+    .qty-btn:hover { background: var(--c-light); border-color: #bbb; }
+    .qty-val { font-size: 14px; font-weight: 600; min-width: 22px; text-align: center; }
+    .cart-item-del {
+      background: none; border: none; cursor: pointer;
+      color: #ccc; transition: color 0.2s; padding: 2px;
+      display: flex; align-items: center;
+    }
+    .cart-item-del:hover { color: var(--c-sale); }
+
+    /* Footer */
+    #cart-footer {
+      border-top: 1px solid var(--c-border);
+      padding: 20px 24px 24px; flex-shrink: 0;
+    }
+    .cart-total-row {
+      display: flex; justify-content: space-between; align-items: baseline;
+      margin-bottom: 16px;
+    }
+    .cart-total-label { font-size: 14px; color: var(--c-muted); }
+    .cart-total-sum { font-size: 22px; font-weight: 800; color: var(--c-primary); }
+    #cart-form { display: flex; flex-direction: column; gap: 10px; }
+    #cart-form input {
+      width: 100%; padding: 12px 14px; border: 1.5px solid var(--c-border);
+      border-radius: var(--radius); font-size: 15px; color: var(--c-text);
+      transition: border-color 0.2s;
+    }
+    #cart-form input:focus { outline: none; border-color: var(--c-accent); }
+    .cart-submit {
+      width: 100%; padding: 14px; border-radius: var(--radius); border: none;
+      background: var(--c-primary); color: #fff;
+      font-size: 15px; font-weight: 700; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .cart-submit:hover { background: var(--c-accent); color: #0d0d0d; transform: translateY(-1px); }
+    #cart-success {
+      display: none; text-align: center; padding: 24px 0;
+    }
+    #cart-success .cart-ok-icon {
+      width: 56px; height: 56px; border-radius: 50%;
+      background: #e8f5e9; margin: 0 auto 14px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    #cart-success p { font-size: 15px; color: #555; line-height: 1.6; }
+    #cart-success strong { display: block; font-size: 18px; color: var(--c-primary); margin-bottom: 6px; }
+
+    /* В корзину btn on product card */
+    .btn-add-cart {
+      width: 100%; padding: 10px; border-radius: var(--radius); border: none;
+      background: var(--c-primary); color: var(--c-white);
+      font-size: 13px; font-weight: 600; cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .btn-add-cart:hover { background: var(--c-accent); color: #0d0d0d; }
+    .btn-add-cart.in-cart { background: #e8f5e9; color: #2e7d32; }
+    .btn-add-cart.in-cart:hover { background: #c8e6c9; color: #1b5e20; }
+
+    @media (max-width: 480px) {
+      #cart-drawer { width: 100vw; }
+    }
+
+    /* ===== NOTIFICATION ===== */
+    #notification { position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%) translateY(20px); background: var(--c-primary); color: var(--c-white); padding: 14px 28px; border-radius: 30px; font-size: 14px; font-weight: 600; z-index: 9999; opacity: 0; transition: all 0.3s ease; white-space: nowrap; box-shadow: 0 8px 24px rgba(0,0,0,0.2); }
+    #notification.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+
+<!-- ===== FLOATING SOCIAL BUTTONS ===== -->
+<div id="floating-social">
+  <!-- ЗАМЕНИТЬ НА СВОЮ ССЫЛКУ: Instagram -->
+  <a class="float-btn float-inst" href="https://www.instagram.com/kristinjenkins1937/" target="_blank" rel="noopener" title="Instagram">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+  </a>
+  <a class="float-btn float-tg" href="https://t.me/olgmzv1" target="_blank" rel="noopener" title="Telegram">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M11.944 0A12 12 0 000 12a12 12 0 0012 12 12 12 0 0012-12A12 12 0 0012 0a12 12 0 00-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 01.171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+  </a>
+  <!-- ЗАМЕНИТЬ НА СВОЮ ССЫЛКУ: YouTube -->
+  <a class="float-btn float-yt" href="https://youtube.com/" target="_blank" rel="noopener" title="YouTube">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.495 6.205a3.007 3.007 0 00-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 00.527 6.205a31.247 31.247 0 00-.522 5.805 31.247 31.247 0 00.522 5.783 3.007 3.007 0 002.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 002.088-2.088 31.247 31.247 0 00.5-5.783 31.247 31.247 0 00-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg>
+  </a>
+  <!-- ЗАМЕНИТЬ НА СВОЮ ССЫЛКУ: TikTok -->
+  <a class="float-btn float-tt" href="https://tiktok.com/" target="_blank" rel="noopener" title="TikTok">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+  </a>
+  <!-- Кнопка Ozon -->
+  <a class="float-btn float-ozon" href="https://ozon.ru/s/room-29-2261891" target="_blank" rel="noopener" title="Смотри на Ozon">
+    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 2h12a2 2 0 012 2v1H4V4a2 2 0 012-2zM3 7h18l-1.5 11a2 2 0 01-1.99 1.8H6.49A2 2 0 014.5 18L3 7zm6 4v4m3-4v4m3-4v4" stroke="white" stroke-width="1.8" stroke-linecap="round"/></svg>
+  </a>
+</div>
+
+<!-- ===== TOPBAR ===== -->
+<div id="topbar">
+  <div class="container">
+    <div class="topbar-phones">
+      <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+      <a href="tel:+79771472331">+7 977 147-23-31</a>
+      <a href="tel:+79801980288">+7 980 198-02-88</a>
+    </div>
+    <div class="topbar-right">
+      <span>Бесплатная доставка от 4 000 ₽</span>
+      <!-- КНОПКА OZON - TOPBAR -->
+      <a class="btn btn-ozon" href="https://ozon.ru/s/room-29-2261891" target="_blank" rel="noopener">
+        <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M6 2h12a2 2 0 012 2v1H4V4a2 2 0 012-2zM3 7h18l-1.5 11a2 2 0 01-1.99 1.8H6.49A2 2 0 014.5 18L3 7z"/></svg>
+        Смотри на Ozon
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- ===== HEADER ===== -->
+<header id="header">
+  <div class="header-inner">
+
+    <a href="#" class="logo">
+      <div class="logo-mark"><span>JC</span></div>
+      <div class="logo-text"><strong>JANSSEN</strong></div>
+    </a>
+
+    <nav id="nav">
+      <ul>
+        <li><a href="#catalog">Каталог</a></li>
+        <li><a href="#about">О бренде</a></li>
+        <li><a href="#catalog">Акции</a></li>
+        <li><a href="#animals">Фонд 🐾</a></li>
+        <li><a href="#contacts">Контакты</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <div class="header-phones">
+        <a href="tel:+79771472331">+7 977 147-23-31</a>
+        <a href="tel:+79801980288">+7 980 198-02-88</a>
+      </div>
+      <button class="cart-btn" id="cart-btn" onclick="openCart()" title="Корзина">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 2h12a2 2 0 012 2v1H4V4a2 2 0 012-2zM3 7h18l-1.5 11a2 2 0 01-1.99 1.8H6.49A2 2 0 014.5 18L3 7z"/></svg>
+        <span class="cart-badge" id="cart-badge">0</span>
+      </button>
+      <a class="header-cta" href="#contacts">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+        <span>Написать</span>
+      </a>
+      <div class="burger" id="burger" onclick="toggleNav()">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+
+  </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section id="hero">
+
+  <!-- Официальный баннер Janssen Cosmetics -->
+  <div class="hero-banner-wrap">
+    <img class="hero-banner-img"
+         src="https://janssencosmetics.ru/upload/iblock/43c/px0pi0wmhhrnvnxdkjq2muf9dicvdi7k.png"
+         alt="Janssen Cosmetics — признанный лидирующий бренд профессиональной косметики"
+         onerror="this.parentNode.style.background='#dce9f2'">
+  </div>
+
+  <!-- Кнопки под баннером -->
+  <div class="hero-cta-strip">
+    <a href="#catalog" class="btn-hero-gold">
+      Смотреть каталог
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+    <a href="https://ozon.ru/s/room-29-2261891" target="_blank" rel="noopener" class="btn-hero-ozon">
+      <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M6 2h12a2 2 0 012 2v1H4V4a2 2 0 012-2zM3 7h18l-1.5 11a2 2 0 01-1.99 1.8H6.49A2 2 0 014.5 18L3 7z"/></svg>
+      Купить на Ozon
+    </a>
+    <a href="https://t.me/olgmzv1" target="_blank" rel="noopener" class="btn-hero-outline">
+      <svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 000 12a12 12 0 0012 12 12 12 0 0012-12A12 12 0 0012 0a12 12 0 00-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 01.171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+      Бесплатная консультация
+    </a>
+  </div>
+
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section id="about">
+  <div class="about-inner">
+    <div class="about-image">
+      <div class="big-num">1986</div>
+      <div class="big-label">год основания</div>
+    </div>
+    <div class="about-content">
+      <span class="tag">О бренде</span>
+      <h2 class="section-title">Немецкое качество. Безупречный уход.</h2>
+      <p>
+        Janssen Cosmetics — это профессиональная косметика премиального класса, созданная на основе многолетнего опыта немецких учёных и косметологов. Каждый продукт разработан для достижения ощутимого результата в домашних условиях.
+      </p>
+      <p>
+        Передовые формулы сочетают в себе проверенные активные компоненты и современные технологии доставки веществ в глубокие слои кожи. Мы убеждены: salon results at home — не просто слоган, а реальность для каждой.
+      </p>
+      <p>
+        Вся продукция сертифицирована по стандартам NaTrue, не тестируется на животных и подходит для чувствительной кожи. Доступна в России с доставкой по всей стране и на <a href="https://ozon.ru/s/room-29-2261891" target="_blank" rel="noopener" style="color:var(--c-accent);font-weight:600;">Ozon</a>.
+      </p>
+      <div class="about-stats">
+        <div class="stat-item"><div class="stat-num">NaTrue</div><div class="stat-label">сертификат натуральности</div></div>
+        <div class="stat-item"><div class="stat-num">Vegan</div><div class="stat-label">без компонентов животного происхождения</div></div>
+        <div class="stat-item"><div class="stat-num">FDA</div><div class="stat-label">международное соответствие</div></div>
+        <div class="stat-item"><div class="stat-num">ISO</div><div class="stat-label">стандарты производства</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CATALOG ===== -->
+<section id="catalog">
+  <div class="catalog-header">
+    <div>
+      <span class="tag">Каталог</span>
+      <h2 class="section-title" style="margin-top:10px;margin-bottom:0">Все продукты</h2>
+    </div>
+    <p class="section-subtitle" style="margin-bottom:0">Более 170 наименований профессиональной косметики</p>
+  </div>
+
+  <div class="catalog-filters" id="filters">
+    <button class="filter-btn active" onclick="filterProducts('all', this)">Все</button>
+    <button class="filter-btn" onclick="filterProducts('face', this)">Лицо</button>
+    <button class="filter-btn" onclick="filterProducts('sets', this)">Наборы</button>
+    <button class="filter-btn" onclick="filterProducts('anti-age', this)">Антивозрастной</button>
+    <button class="filter-btn" onclick="filterProducts('hydration', this)">Увлажнение</button>
+    <button class="filter-btn" onclick="filterProducts('sensitive', this)">Чувствительная кожа</button>
+    <button class="filter-btn" onclick="filterProducts('oily', this)">Жирная кожа</button>
+  </div>
+
+  <div class="products-grid" id="products-grid">
+    <!-- Products injected by JS -->
+  </div>
+  <div class="load-more-wrap" id="load-more-wrap">
+    <button class="btn btn-outline" onclick="loadMore()">Показать ещё товары</button>
+  </div>
+</section>
+
+<!-- ===== REVIEWS ===== -->
+<section id="reviews">
+  <div class="reviews-inner">
+
+    <div class="reviews-header">
+      <span class="tag">Отзывы</span>
+      <h2 class="section-title" style="color:#fff;">Что говорят клиенты и косметологи</h2>
+      <p>Реальный опыт использования Janssen Cosmetics — от покупателей и профессионалов</p>
+    </div>
+
+    <!-- Верхний ряд — 3 карточки -->
+    <div class="reviews-grid">
+
+      <!-- Клиент 1 -->
+      <div class="review-card">
+        <div class="review-head">
+          <img class="review-avatar"
+               src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=120&auto=format&fit=crop&q=80"
+               alt="Анна К."
+               onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="review-avatar-ph" style="display:none;">👩</div>
+          <div>
+            <div class="review-name">Анна К.</div>
+            <div class="review-role">Клиент · Москва</div>
+          </div>
+        </div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">
+          Пользуюсь <em>Perfect Lift Cream</em> уже три месяца — кожа стала заметно плотнее, исчезли мелкие морщины вокруг глаз. Раньше скептически относилась к домашнему уходу, теперь не представляю без него утро.
+        </p>
+        <div class="review-product">Perfect Lift Cream · Управление возрастом</div>
+      </div>
+
+      <!-- Косметолог 1 -->
+      <div class="review-card cosmo">
+        <div class="review-head">
+          <img class="review-avatar"
+               src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=120&auto=format&fit=crop&q=80"
+               alt="Елена Соколова"
+               onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="review-avatar-ph" style="display:none;">👩</div>
+          <div>
+            <div class="review-name">Елена Соколова</div>
+            <div class="review-role gold">Косметолог · 12 лет практики</div>
+          </div>
+        </div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">
+          Рекомендую Janssen пациентам с чувствительной кожей — линия <em>Sensitive Skin</em> показывает стабильный результат даже при куперозе. Немецкая формула без компромиссов: никаких раздражений, только восстановление барьера.
+        </p>
+        <div class="review-product">Intense Calming Cream · Чувствительная кожа</div>
+      </div>
+
+      <!-- Клиент 2 -->
+      <div class="review-card">
+        <div class="review-head">
+          <img class="review-avatar"
+               src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=120&auto=format&fit=crop&q=80"
+               alt="Марина Д."
+               onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="review-avatar-ph" style="display:none;">👩</div>
+          <div>
+            <div class="review-name">Марина Д.</div>
+            <div class="review-role">Клиент · Санкт-Петербург</div>
+          </div>
+        </div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">
+          Покупала набор для жирной кожи — через две недели поры сузились, блеск ушёл, но кожа не пересохла. Текстура сыворотки невесомая, впитывается мгновенно. Заказываю уже второй раз, муж тоже попробовал 😄
+        </p>
+        <div class="review-product">Oil Control Serum · Жирная кожа</div>
+      </div>
+
+    </div>
+
+    <!-- Нижний ряд — 2 карточки по центру -->
+    <div class="reviews-grid-bottom">
+
+      <!-- Косметолог 2 -->
+      <div class="review-card cosmo">
+        <div class="review-head">
+          <img class="review-avatar"
+               src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=120&auto=format&fit=crop&q=80"
+               alt="Ольга Мезенцева"
+               onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="review-avatar-ph" style="display:none;">👩</div>
+          <div>
+            <div class="review-name">Ольга Мезенцева</div>
+            <div class="review-role gold">Дерматокосметолог · SPA-центр «Баланс»</div>
+          </div>
+        </div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">
+          Использую <em>Janssen Hyaluron³</em> в протоколах увлажнения — результат держится до 72 часов после процедуры. Клиенты отмечают эффект «напоенной» кожи уже после первого сеанса. Включила в стандарт кабинета.
+        </p>
+        <div class="review-product">Hyaluron³ Booster Serum · Увлажнение</div>
+      </div>
+
+      <!-- Клиент 3 -->
+      <div class="review-card">
+        <div class="review-head">
+          <img class="review-avatar"
+               src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=120&auto=format&fit=crop&q=80"
+               alt="Светлана Р."
+               onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="review-avatar-ph" style="display:none;">👩</div>
+          <div>
+            <div class="review-name">Светлана Р.</div>
+            <div class="review-role">Клиент · Казань</div>
+          </div>
+        </div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">
+          Заказывала через Ozon, доставили быстро. <em>Age Perfecting Serum</em> — это что-то невероятное. Кожа стала ровнее на тон, пигментные пятна заметно побледнели за месяц. Консультант помог подобрать правильный курс — огромное спасибо!
+        </p>
+        <div class="review-product">Age Perfecting Serum · Управление возрастом</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== ANIMALS FUND ===== -->
+<section id="animals">
+  <div class="animals-inner">
+
+    <!-- Шапка блока -->
+    <div class="animals-top">
+      <div>
+        <span class="animals-tag">🐾 Фонд помощи животным</span>
+        <h2 class="animals-title">Красота, которая<br>меняет жизни</h2>
+        <p class="animals-sub">Часть средств от каждой покупки мы направляем на помощь бездомным животным: поддержку приютов, лечение и поиск новых домов.</p>
+      </div>
+      <div class="animals-counter-row">
+        <div class="animals-counter-item">
+          <span class="animals-counter-num" data-target="340">0</span>
+          <span class="animals-counter-label">животных устроено</span>
+        </div>
+        <div class="animals-counter-item">
+          <span class="animals-counter-num" data-target="12">0</span>
+          <span class="animals-counter-label">приютов поддержано</span>
+        </div>
+        <div class="animals-counter-item">
+          <span class="animals-counter-num" data-target="1200">0</span>
+          <span class="animals-counter-label">операций оплачено</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Карточки -->
+    <div class="animals-cards">
+      <!-- Карточка 1: Приюты -->
+      <div class="animal-card">
+        <img class="animal-card-img"
+             src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=700&auto=format&fit=crop&q=80"
+             alt="Помощь приютам"
+             onerror="this.style.background='#fde8cc';this.style.height='240px'">
+        <div class="animal-card-body">
+          <div class="animal-card-icon" style="background:#fde8cc;">🏠</div>
+          <div class="animal-card-title">Поддержка приютов</div>
+          <p class="animal-card-text">Ежемесячно перечисляем средства партнёрским приютам на корм, ветеринарное обслуживание и содержание животных в комфортных условиях.</p>
+        </div>
+      </div>
+      <!-- Карточка 2: Ветеринария -->
+      <div class="animal-card">
+        <img class="animal-card-img"
+             src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=700&auto=format&fit=crop&q=80"
+             alt="Рыжая кошка — ветеринарная помощь"
+             onerror="this.style.background='#e8f4fd';this.style.height='240px'">
+        <div class="animal-card-body">
+          <div class="animal-card-icon" style="background:#e8f4fd;">🩺</div>
+          <div class="animal-card-title">Ветеринарная помощь</div>
+          <p class="animal-card-text">Оплачиваем срочные операции и лечение для бездомных животных, которым требуется медицинская помощь, но нет средств на неё.</p>
+        </div>
+      </div>
+      <!-- Карточка 3: Пристройство -->
+      <div class="animal-card">
+        <img class="animal-card-img"
+             src="https://images.unsplash.com/photo-1583511655826-05700d52f4d9?w=700&auto=format&fit=crop&q=80"
+             alt="Чёрный французский бульдог — пристройство в семьи"
+             onerror="this.style.background='#edfde8';this.style.height='240px'">
+        <div class="animal-card-body">
+          <div class="animal-card-icon" style="background:#edfde8;">❤️</div>
+          <div class="animal-card-title">Пристройство в семьи</div>
+          <p class="animal-card-text">Помогаем найти добрые руки: публикуем истории питомцев, организуем выставки-раздачи и сотрудничаем с волонтёрскими сетями по всей России.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="animals-cta">
+      <p>«Каждый флакон крема — это маленький шаг к большому добру»</p>
+      <div class="animals-cta-btns">
+        <a href="https://t.me/XeniaShakhray" target="_blank" rel="noopener" class="btn-animals">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 000 12a12 12 0 0012 12 12 12 0 0012-12A12 12 0 0012 0a12 12 0 00-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 01.171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+          Узнать больше о фонде
+        </a>
+
+        <a href="https://t-j.ru/list/take-a-pet/?utm_referrer=https%3A%2F%2Fwww.google.com%2F#one"
+           target="_blank" rel="noopener" class="btn-animals btn-animals-shelter">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
+            <polyline points="9 22 9 12 15 12 15 22"/>
+          </svg>
+          11 проверенных московских приютов
+        </a>
+      </div>
+
+      <p class="animals-shelter-hint">Где взять питомца и как помочь приюту — проверенные адреса и идеи</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== BENEFITS ===== -->
+<section id="benefits">
+  <div class="benefits-inner">
+    <div style="text-align:center;">
+      <span class="tag" style="background:rgba(200,169,110,0.3);color:var(--c-accent);">Почему выбирают нас</span>
+    </div>
+    <h2 class="section-title" style="text-align:center;margin-top:12px;">Преимущества</h2>
+    <p class="section-subtitle">То, что делает наши продукты особенными</p>
+    <div class="benefits-grid">
+      <div class="benefit-item">
+        <div class="benefit-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+        </div>
+        <div class="benefit-title">Проверенные формулы</div>
+        <div class="benefit-text">Каждый ингредиент прошёл клинические испытания. Видимый результат от первого применения.</div>
+      </div>
+      <div class="benefit-item">
+        <div class="benefit-icon">
+          <svg viewBox="0 0 24 24"><path d="M17 8C8 10 5.9 16.17 3.82 21.34L5.71 22l1-2.3A4.49 4.49 0 008 20c8 0 10-8 10-8M8.5 4.1l-.5-.1C5 4 2 7 2 10s2 5 2 5c0-8 5.5-10.9 4.5-10.9zM16 1c-.5 0-1 .5-1 1 0 3.8 3 5 3 8 0 1.1-.9 2-2 2s-2-.9-2-2c0-2 2-3.8 2-6 0-1.66-1.34-3-3-3s-3 1.34-3 3c0 4.3 5 5.6 5 10a4 4 0 008 0C23 8 16 6 16 1z"/></svg>
+        </div>
+        <div class="benefit-title">Натуральные компоненты</div>
+        <div class="benefit-text">NaTrue-сертификация. Отборные активные вещества растительного происхождения.</div>
+      </div>
+      <div class="benefit-item">
+        <div class="benefit-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></svg>
+        </div>
+        <div class="benefit-title">Не тестируется на животных</div>
+        <div class="benefit-text">Вся продукция создаётся без жестокости к животным. Cruelty Free и Vegan-certified.</div>
+      </div>
+      <div class="benefit-item">
+        <div class="benefit-icon">
+          <svg viewBox="0 0 24 24"><path d="M20 8h-3V4H3c-1.1 0-2 .9-2 2v11h2c0 1.66 1.34 3 3 3s3-1.34 3-3h6c0 1.66 1.34 3 3 3s3-1.34 3-3h2v-5l-3-4zm-.5 1.5l1.96 2.5H17V9.5h2.5zM6 18c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm2.22-3c-.55-.61-1.33-1-2.22-1s-1.67.39-2.22 1H3V6h12v9H8.22zm9.78 3c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1z"/></svg>
+        </div>
+        <div class="benefit-title">Быстрая доставка</div>
+        <div class="benefit-text">Доставка по всей России. Бесплатно при заказе от 4 000 ₽. Также доступно на Ozon.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TRUST / CERTS ===== -->
+<section id="trust">
+  <div class="trust-inner">
+    <span class="tag">Качество</span>
+    <h2 class="section-title" style="margin-top:12px;">Сертификаты и доверие</h2>
+    <p class="section-subtitle">Международное признание, подтверждённое стандартами</p>
+    <div class="cert-grid">
+      <div class="cert-card">
+        <div class="cert-icon">🌿</div>
+        <div class="cert-title">NaTrue</div>
+        <div class="cert-text">Независимая сертификация натуральной и органической косметики. Строжайший европейский стандарт.</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">🌱</div>
+        <div class="cert-title">Vegan</div>
+        <div class="cert-text">Без ингредиентов животного происхождения. Этичное производство на всех этапах.</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">🏆</div>
+        <div class="cert-title">FDA & ISO</div>
+        <div class="cert-text">Соответствие международным стандартам качества и безопасности косметической продукции.</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">🐰</div>
+        <div class="cert-title">Cruelty Free</div>
+        <div class="cert-text">Вся продукция создаётся без тестирования на животных. Гуманное и ответственное производство.</div>
+      </div>
+    </div>
+
+    <!-- OZON BANNER -->
+    <div class="ozon-banner">
+      <div class="ozon-banner-text">
+        <h3>Смотри, что есть на Ozon</h3>
+        <p>Весь ассортимент доступен на маркетплейсе с быстрой доставкой и удобной оплатой</p>
+      </div>
+      <a class="btn-ozon-lg" href="https://ozon.ru/s/room-29-2261891" target="_blank" rel="noopener">
+        <svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d="M6 2h12a2 2 0 012 2v1H4V4a2 2 0 012-2zM3 7h18l-1.5 11a2 2 0 01-1.99 1.8H6.49A2 2 0 014.5 18L3 7z"/></svg>
+        Перейти на Ozon
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACTS ===== -->
+<section id="contacts">
+  <div class="contacts-inner">
+    <div class="contacts-info">
+      <span class="tag">Контакты</span>
+      <h2 class="section-title" style="margin-top:12px;">Свяжитесь с нами</h2>
+
+      <div class="contact-row">
+        <div class="contact-icon">
+          <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+        </div>
+        <div>
+          <div class="contact-label">Телефоны</div>
+          <div class="contact-value">
+            <a href="tel:+79771472331">+7 977 147-23-31</a><br>
+            <a href="tel:+79801980288">+7 980 198-02-88</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-row">
+        <div class="contact-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+        </div>
+        <div>
+          <div class="contact-label">Адрес</div>
+          <div class="contact-value">Москва, Россия</div>
+        </div>
+      </div>
+
+      <div class="contact-row">
+        <div class="contact-icon">
+          <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/></svg>
+        </div>
+        <div>
+          <div class="contact-label">Режим работы</div>
+          <div class="contact-value">Пн–Пт: 9:00 – 18:00</div>
+        </div>
+      </div>
+
+      <!-- OZON CONTACT BLOCK -->
+      <div class="ozon-contact-block">
+        <div class="ozon-icon">🛒</div>
+        <div>
+          <h4>Заказать на Ozon</h4>
+          <p>Быстрая доставка, удобная оплата, отзывы покупателей.<br>
+          <a href="https://ozon.ru/s/room-29-2261891" target="_blank" rel="noopener">Смотри, что есть на Ozon →</a></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="contacts-form">
+      <h3>Форма обратной связи</h3>
+      <form id="contact-form" onsubmit="submitForm(event)">
+        <div class="form-group" id="fg-name">
+          <label for="f-name">Ваше имя *</label>
+          <input type="text" id="f-name" placeholder="Иван Иванов">
+          <div class="error">Пожалуйста, введите имя</div>
+        </div>
+        <div class="form-group" id="fg-phone">
+          <label for="f-phone">Телефон *</label>
+          <input type="tel" id="f-phone" placeholder="+7 000 000-00-00">
+          <div class="error">Введите корректный номер телефона</div>
+        </div>
+        <div class="form-group" id="fg-subject">
+          <label for="f-subject">Тема</label>
+          <select id="f-subject">
+            <option value="">— выберите тему —</option>
+            <option>Консультация по уходу за кожей</option>
+            <option>Информация о продукте</option>
+            <option>Условия доставки</option>
+            <option>Сотрудничество</option>
+            <option>Другое</option>
+          </select>
+        </div>
+        <div class="form-group" id="fg-message">
+          <label for="f-message">Сообщение</label>
+          <textarea id="f-message" placeholder="Ваш вопрос или сообщение..."></textarea>
+        </div>
+        <div class="form-submit-row">
+          <button type="submit" class="btn btn-primary">Отправить сообщение</button>
+          <span class="form-note">Ответим в течение рабочего дня по телефону или удобным способом</span>
+        </div>
+        <div id="form-success">✓ Ваша заявка принята! Мы свяжемся с вами в ближайшее время.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer id="footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo-mark"><span>JC</span></div>
+        <p>Профессиональная косметика премиального класса для домашнего ухода. Немецкое качество. Видимый результат.</p>
+        <div class="footer-phones" style="margin-top:16px;">
+          <a href="tel:+79771472331">+7 977 147-23-31</a>
+          <a href="tel:+79801980288">+7 980 198-02-88</a>
+        </div>
+        <!-- СОЦИАЛЬНЫЕ СЕТИ - FOOTER -->
+        <div class="footer-social">
+          <!-- ЗАМЕНИТЬ НА СВОЮ ССЫЛКУ: Instagram -->
+          <a class="social-icon" href="https://www.instagram.com/kristinjenkins1937/" target="_blank" rel="noopener" title="Instagram">
+            <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+          </a>
+          <a class="social-icon" href="https://t.me/olgmzv1" target="_blank" rel="noopener" title="Telegram">
+            <svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 000 12a12 12 0 0012 12 12 12 0 0012-12A12 12 0 0012 0a12 12 0 00-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 01.171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+          </a>
+          <!-- YouTube -->
+          <a class="social-icon" href="https://youtube.com/" target="_blank" rel="noopener" title="YouTube">
+            <svg viewBox="0 0 24 24"><path d="M23.495 6.205a3.007 3.007 0 00-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 00.527 6.205a31.247 31.247 0 00-.522 5.805 31.247 31.247 0 00.522 5.783 3.007 3.007 0 002.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 002.088-2.088 31.247 31.247 0 00.5-5.783 31.247 31.247 0 00-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg>
+          </a>
+          <!-- TikTok -->
+          <a class="social-icon" href="https://tiktok.com/" target="_blank" rel="noopener" title="TikTok">
+            <svg viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+          </a>
+        </div>
+        <!-- КНОПКА OZON - FOOTER -->
+        <div class="footer-ozon">
+          <a class="btn btn-ozon" href="https://ozon.ru/s/room-29-2261891" target="_blank" rel="noopener" style="margin-top:8px;">
+            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M6 2h12a2 2 0 012 2v1H4V4a2 2 0 012-2zM3 7h18l-1.5 11a2 2 0 01-1.99 1.8H6.49A2 2 0 014.5 18L3 7z"/></svg>
+            Смотри на Ozon
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Каталог</h4>
+        <ul>
+          <li><a href="#catalog">Уход за лицом</a></li>
+          <li><a href="#catalog">Наборы</a></li>
+          <li><a href="#catalog">Антивозрастной уход</a></li>
+          <li><a href="#catalog">Увлажнение</a></li>
+          <li><a href="#catalog">Чувствительная кожа</a></li>
+          <li><a href="#catalog">Акции и скидки</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Информация</h4>
+        <ul>
+          <li><a href="#about">О бренде</a></li>
+          <li><a href="#trust">Сертификаты</a></li>
+          <li><a href="#benefits">Преимущества</a></li>
+          <li><a href="#animals">Фонд 🐾</a></li>
+          <li><a href="#contacts">Контакты</a></li>
+          <li><a href="#">Доставка и оплата</a></li>
+          <li><a href="#">Возврат товара</a></li>
+          <li><a href="#">Политика конфиденциальности</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Линии продуктов</h4>
+        <ul>
+          <li><a href="#catalog">Формула долголетия</a></li>
+          <li><a href="#catalog">Управление возрастом</a></li>
+          <li><a href="#catalog">Эксклюзивная линия</a></li>
+          <li><a href="#catalog">Увлажнение кожи</a></li>
+          <li><a href="#catalog">Зрелая/сухая кожа</a></li>
+          <li><a href="#catalog">Чувствительная кожа</a></li>
+          <li><a href="#catalog">Мужской уход</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2025 Kosmetika Janssen. Все права защищены.</span>
+      <div style="display:flex;gap:16px;flex-wrap:wrap;">
+        <a href="#">Политика конфиденциальности</a>
+        <a href="#">Пользовательское соглашение</a>
+        <a href="#">Условия доставки</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== CART OVERLAY ===== -->
+<div id="cart-overlay" onclick="closeCart()"></div>
+
+<!-- ===== CART DRAWER ===== -->
+<div id="cart-drawer">
+  <div class="cart-head">
+    <h3>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="var(--c-primary)"><path d="M6 2h12a2 2 0 012 2v1H4V4a2 2 0 012-2zM3 7h18l-1.5 11a2 2 0 01-1.99 1.8H6.49A2 2 0 014.5 18L3 7z"/></svg>
+      Корзина
+    </h3>
+    <button class="cart-close" onclick="closeCart()">✕</button>
+  </div>
+
+  <!-- Пустая корзина -->
+  <div id="cart-empty">
+    <svg width="64" height="64" viewBox="0 0 24 24" fill="var(--c-muted)"><path d="M6 2h12a2 2 0 012 2v1H4V4a2 2 0 012-2zM3 7h18l-1.5 11a2 2 0 01-1.99 1.8H6.49A2 2 0 014.5 18L3 7z"/></svg>
+    Корзина пуста — добавьте товары из каталога
+  </div>
+
+  <!-- Список товаров -->
+  <div id="cart-items"></div>
+
+  <!-- Футер: итого + форма -->
+  <div id="cart-footer" style="display:none;">
+    <div class="cart-total-row">
+      <span class="cart-total-label">Итого к заказу:</span>
+      <span class="cart-total-sum" id="cart-total">0 ₽</span>
+    </div>
+    <form id="cart-form" onsubmit="submitCart(event)">
+      <input type="text"  id="cart-name"  placeholder="Ваше имя *" required>
+      <input type="tel"   id="cart-phone" placeholder="+7 000 000-00-00 *" required>
+      <button type="submit" class="cart-submit">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M2 3h3l2.68 13.39a2 2 0 001.98 1.61h9.72a2 2 0 001.95-1.57L23 8H6"/></svg>
+        Оформить заказ
+      </button>
+    </form>
+    <div id="cart-success">
+      <div class="cart-ok-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2e7d32" stroke-width="2.5" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>
+      </div>
+      <strong>Заказ принят!</strong>
+      <p>Мы уже получили его в Telegram и свяжемся с вами в ближайшее время.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MODAL ===== -->
+<div id="modal-overlay" onclick="closeModal(event)">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModalBtn()">✕</button>
+    <div class="modal-title">Оформить заказ</div>
+    <div class="modal-product-name" id="modal-product-name"></div>
+    <form onsubmit="submitModal(event)">
+      <div class="form-group">
+        <label>Имя</label>
+        <input type="text" id="modal-name" placeholder="Ваше имя" required>
+      </div>
+      <div class="form-group">
+        <label>Телефон</label>
+        <input type="tel" id="modal-phone" placeholder="+7 000 000-00-00" required>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">Заказать — перезвоним вам</button>
+    </form>
+  </div>
+</div>
+
+<!-- ===== SCROLL TOP ===== -->
+<button id="scrolltop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Наверх">
+  <svg width="20" height="20" fill="white" viewBox="0 0 24 24"><path d="M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6z"/></svg>
+</button>
+
+<!-- ===== NOTIFICATION ===== -->
+<div id="notification"></div>
+
+<script>
+// ===== PRODUCT DATA (реальные фото с janssencosmetics.ru) =====
+const BASE_IMG = 'https://janssencosmetics.ru';
+const PRODUCTS = [
+  // === УПРАВЛЕНИЕ ВОЗРАСТОМ ===
+  { id:1,  cat:'face', catLabel:'Управление возрастом', name:'Multi Action Cleansing Balm',     vol:'50 мл',  price:4484,  oldPrice:5978,  sale:'-25%', img:'/upload/yandexApi/1f9/42sft44o1q9qzi7s0fo15auhno6gra74.jpg', desc:'Очищающий бальзам 3-в-1: масло, молочко и бальзам. Бережно снимает макияж и питает кожу.', tags:['face','anti-age'] },
+  { id:2,  cat:'face', catLabel:'Управление возрастом', name:'Micellar Skin Tonic',             vol:'200 мл', price:4026,  oldPrice:5368,  sale:'-25%', img:'/upload/yandexApi/112/mi0qehrqb5ro3h78lpd6hexvu4otzbgs.jpg', desc:'Мицеллярный тоник с гиалуроновой кислотой. Мягко очищает, тонизирует и освежает.', tags:['face','anti-age'] },
+  { id:3,  cat:'face', catLabel:'Управление возрастом', name:'Perfect Lift Cream',              vol:'50 мл',  price:6771,  oldPrice:9028,  sale:'-25%', img:'/upload/yandexApi/591/jiyg19ddhkwkwctzdecernbqitjii55a.jpg', desc:'Антивозрастной лифтинг-крем с инновационным комплексом. Видимое уплотнение кожи.',     tags:['face','anti-age'], badge:'Хит' },
+  { id:4,  cat:'face', catLabel:'Управление возрастом', name:'Skin Refining Enzyme Peel',      vol:'50 мл',  price:5216,  oldPrice:6954,  sale:'-25%', img:'/upload/yandexApi/392/x6vq0yg0yvv6wlpknj33a1p4rxvfrwia.jpg', desc:'Лёгкий энзимный пилинг-гель. Деликатно обновляет кожу, выравнивает рельеф.', tags:['face','anti-age'] },
+  { id:5,  cat:'face', catLabel:'Управление возрастом', name:'Skin Contour Cream',              vol:'50 мл',  price:7137,  oldPrice:9516,  sale:'-25%', img:'/upload/yandexApi/d5f/pmwlr97b73ttqvdjdv20wsz6wnj3ym4z.jpg', desc:'Насыщенный антивозрастной лифтинг-крем. Корректирует контур и упругость лица.',       tags:['face','anti-age'], badge:'Хит' },
+  { id:6,  cat:'face', catLabel:'Управление возрастом', name:'Age Perfecting Serum',            vol:'30 мл',  price:6222,  oldPrice:8296,  sale:'-25%', img:'/upload/yandexApi/ed7/64qmjahl516p23vmwmbf4z9p8o4fbqxm.jpg', desc:'Сыворотка для разглаживания и укрепления кожи. Видимый результат с 1-го применения.', tags:['face','anti-age'] },
+  { id:7,  cat:'face', catLabel:'Управление возрастом', name:'Rejuvenating Mask',               vol:'50 мл',  price:6131,  oldPrice:8174,  sale:'-25%', img:'/upload/yandexApi/33a/o1vrtkugzafot0mh31tgfff7lh26lbhx.jpg', desc:'Мультифункциональная антивозрастная крем-маска. Интенсивное восстановление и питание.', tags:['face','anti-age'] },
+  { id:8,  cat:'face', catLabel:'Управление возрастом', name:'Ceramide Protection Capsules',    vol:'10 капс.',price:1739, oldPrice:2318,  sale:'-25%', img:'/upload/yandexApi/6aa/yzsea2y2wfqk8b7m8r4gyfqeeo3z9m91.jpg', desc:'Капсулы с церамидами. Заметно более гладкая, упругая и ухоженная кожа.', tags:['face','anti-age','sensitive'], badge:'Хит' },
+  { id:9,  cat:'face', catLabel:'Управление возрастом', name:'Tri-Care Eye Cream',              vol:'15 мл',  price:6222,  oldPrice:8296,  sale:'-25%', img:'/upload/yandexApi/f7f/2lgv0b2wihwv0otp7budayh4kwncdhrd.jpg', desc:'Крем для зоны глаз тройного действия: лифтинг, увлажнение и защита.', tags:['face','anti-age'] },
+  { id:10, cat:'face', catLabel:'Управление возрастом', name:'Instant Lift Serum',              vol:'30 мл',  price:7046,  oldPrice:9395,  sale:'-25%', img:'/upload/yandexApi/698/cpvvh16wkiq5mcqevdpupxp9l376k48s.jpg', desc:'Сыворотка мгновенного лифтинга. Подтягивает кожу и разглаживает морщины.',             tags:['face','anti-age'], badge:'Новинка', badgeType:'new' },
+  { id:11, cat:'face', catLabel:'Управление возрастом', name:'Night Recovery Serum',            vol:'30 мл',  price:6680,  oldPrice:8907,  sale:'-25%', img:'/upload/yandexApi/6ad/w3kpzqhm2qpbqhbw354zu3i1al3ia4c7.jpg', desc:'Ночная восстанавливающая сыворотка. Активирует регенерацию во сне.',                  tags:['face','anti-age'] },
+  { id:12, cat:'face', catLabel:'Управление возрастом', name:'Luxury Oil Cleanser',             vol:'50 мл',  price:4941,  oldPrice:6588,  sale:'-25%', img:'/upload/yandexApi/9ea/xmgastekt2nhysddxjkn1trcg7du6vrx.jpg', desc:'Масляное очищающее средство класса люкс. Питает и восстанавливает в процессе очищения.', tags:['face','anti-age'] },
+
+  // === ЧУВСТВИТЕЛЬНАЯ КОЖА ===
+  { id:13, cat:'face', catLabel:'Чувствительная кожа', name:'Soft Cleansing Mousse',           vol:'200 мл', price:4941,  oldPrice:6588,  sale:'-25%', img:'/upload/yandexApi/8d3/337sdh4rpbr9lqkuj54mxa865m333412.jpg', desc:'Мягкая очищающая пенка. Бережное очищение без раздражений для чувствительной кожи.', tags:['face','sensitive'] },
+  { id:14, cat:'face', catLabel:'Чувствительная кожа', name:'Soft Soothing Tonic',             vol:'200 мл', price:4118,  oldPrice:5490,  sale:'-25%', img:'/upload/yandexApi/724/sxn7euqm82c28sbgedse3a97ksho33jf.jpg', desc:'Успокаивающий тоник. Снимает покраснения и раздражение, выравнивает тон.', tags:['face','sensitive'] },
+  { id:15, cat:'face', catLabel:'Чувствительная кожа', name:'Intense Calming Cream',           vol:'50 мл',  price:5490,  oldPrice:7320,  sale:'-25%', img:'/upload/yandexApi/6b1/0pt3bemsoa14w17ag9utdxr4thfobjqj.jpg', desc:'Интенсивный успокаивающий крем. Снижает реактивность, увлажняет и защищает.',         tags:['face','sensitive'], badge:'Хит' },
+  { id:16, cat:'face', catLabel:'Чувствительная кожа', name:'Intense Calming Serum',           vol:'30 мл',  price:5673,  oldPrice:7564,  sale:'-25%', img:'/upload/yandexApi/eff/2ejfej6xkboc00vz14flnr5evm3oq2hr.jpg', desc:'Интенсивная успокаивающая сыворотка. Мгновенно снимает покраснения и дискомфорт.', tags:['face','sensitive'] },
+  { id:17, cat:'face', catLabel:'Чувствительная кожа', name:'Daily Couperose Serum',           vol:'30 мл',  price:6039,  oldPrice:8052,  sale:'-25%', img:'/upload/yandexApi/38c/04dgq9uppfo3prrcej6cu4ffosdzp1vt.jpg', desc:'Ежедневная сыворотка при куперозе. Укрепляет стенки сосудов, уменьшает краснοту.', tags:['face','sensitive'] },
+  { id:18, cat:'face', catLabel:'Чувствительная кожа', name:'Instant Soothing Mask',           vol:'75 мл',  price:4941,  oldPrice:6588,  sale:'-25%', img:'/upload/yandexApi/18e/1bgdmfnwf1jazehdia5bqsb1ow6z1qyr.jpg', desc:'Моментальная успокаивающая маска. Устраняет стресс кожи и восстанавливает барьер.', tags:['face','sensitive'] },
+  { id:19, cat:'face', catLabel:'Чувствительная кожа', name:'Comfort Eye Care',                vol:'15 мл',  price:5124,  oldPrice:6832,  sale:'-25%', img:'/upload/yandexApi/bb1/vr4fhcf0beqmtnjj30hzf9kj3pcoaked.jpg', desc:'Нежный крем для зоны глаз. Питает, освежает, деликатен для чувствительной кожи.', tags:['face','sensitive'] },
+  { id:20, cat:'face', catLabel:'Чувствительная кожа', name:'Neuro Skin Balm',                 vol:'100 мл', price:6588,  oldPrice:8784,  sale:'-25%', img:'/upload/yandexApi/9bf/j2ftevkk6rzaiiem4kqzp6uevnfz8h6e.jpg', desc:'Нейро-бальзам для кожи. Восстанавливает барьер, снимает нейрогенное воспаление.', tags:['face','sensitive'] },
+  { id:21, cat:'face', catLabel:'Чувствительная кожа', name:'Intense Calming Lotion',          vol:'50 мл',  price:4697,  oldPrice:6710,  sale:'-30%', img:'/upload/yandexApi/488/fb0pcjfkx2f2kycxc4cqqr48ot1csizu.jpg', desc:'Успокаивающий лосьон. Снимает раздражение, мягко ухаживает за реактивной кожей.', tags:['face','sensitive'] },
+
+  // === УВЛАЖНЕНИЕ КОЖИ ===
+  { id:22, cat:'face', catLabel:'Увлажнение кожи', name:'Mild Creamy Cleanser',                vol:'150 мл', price:3843,  oldPrice:5124,  sale:'-25%', img:'/upload/yandexApi/4a2/05jw9d0otfmoasx2v1ze8v0kb6670wo8.jpg', desc:'Мягкое кремовое очищающее средство. Нежно очищает и увлажняет одновременно.', tags:['face','hydration'] },
+  { id:23, cat:'face', catLabel:'Увлажнение кожи', name:'Radiant Firming Tonic',               vol:'200 мл', price:3587,  oldPrice:5124,  sale:'-30%', img:'/upload/yandexApi/902/hfq7isj69kq4n2n4b49bqldyfpc0a3fw.jpg', desc:'Тонизирующий тоник для сияния кожи. Укрепляет, освежает и выравнивает тон.',          tags:['face','hydration'], badge:'Хит' },
+  { id:24, cat:'face', catLabel:'Увлажнение кожи', name:'Mild Face Rub',                       vol:'50 мл',  price:4026,  oldPrice:5368,  sale:'-25%', img:'/upload/yandexApi/5fd/5ttzd54a9k9zykc2bn65si7bxgftzc5d.jpg', desc:'Мягкий скраб для лица. Бережно отшелушивает, подготавливает кожу к уходу.', tags:['face','hydration'] },
+  { id:25, cat:'face', catLabel:'Увлажнение кожи', name:'Hydro Active Gel',                    vol:'50 мл',  price:4667,  oldPrice:6222,  sale:'-25%', img:'/upload/yandexApi/75d/27awwuhlbzy3ngn8alst2egtza9vnx5w.jpg', desc:'Активный гидрогель. Моментально насыщает кожу влагой, создаёт ощущение свежести.', tags:['face','hydration'] },
+  { id:26, cat:'face', catLabel:'Увлажнение кожи', name:'Super Hydrating Cream',               vol:'50 мл',  price:4941,  oldPrice:6588,  sale:'-25%', img:'/upload/yandexApi/8d8/imszwb9a1jo4tbww40w3fgj157g9eejh.jpg', desc:'Суперувлажняющий крем. Интенсивное увлажнение 24 часа без ощущения тяжести.', tags:['face','hydration'] },
+  { id:27, cat:'face', catLabel:'Увлажнение кожи', name:'Deep Xpress Moist Serum',             vol:'30 мл',  price:5490,  oldPrice:7320,  sale:'-25%', img:'/upload/yandexApi/f3d/mx5a1jlcbz76ltaclaft8awm0jf969o7.jpg', desc:'Сыворотка глубокого увлажнения. Гиалуроновая кислота + морской коллаген.', tags:['face','hydration'] },
+  { id:28, cat:'face', catLabel:'Увлажнение кожи', name:'Aqualift Eye Gel',                    vol:'15 мл',  price:4118,  oldPrice:5490,  sale:'-25%', img:'/upload/yandexApi/ebd/ouhoa0cmvjqu3nnk6dw4uqfcpubyvzfa.jpg', desc:'Гель-лифтинг для кожи вокруг глаз. Увлажняет, подтягивает, устраняет отёчность.', tags:['face','hydration'] },
+  { id:29, cat:'face', catLabel:'Увлажнение кожи', name:'Hyaluron3 Replenish Cream',           vol:'50 мл',  price:5307,  oldPrice:7076,  sale:'-25%', img:'/upload/yandexApi/a4c/28ohi3ni8xza7drayt9tq2nx7hnft4fl.jpg', desc:'Тройная гиалуроновая формула. Глубокое восстановление и плотность кожи.',             tags:['face','hydration'], badge:'Новинка', badgeType:'new' },
+  { id:30, cat:'face', catLabel:'Увлажнение кожи', name:'Deep Xpress Hydro Mask',              vol:'75 мл',  price:4782,  oldPrice:6832,  sale:'-30%', img:'/upload/yandexApi/ef9/plzeqmhpx5pi0tpsks6o4u6aug9roduu.jpg', desc:'Интенсивная увлажняющая маска экспресс-действия. Видимый результат за 10 минут.', tags:['face','hydration'] },
+
+  // === ЖИРНАЯ КОЖА ===
+  { id:31, cat:'face', catLabel:'Жирная кожа', name:'Purifying Cleansing Gel',                 vol:'150 мл', price:4118,  oldPrice:5490,  sale:'-25%', img:'/upload/yandexApi/f52/vvyvz04ck1va1or9cz77z6bor5j3t3ek.jpg', desc:'Очищающий гель для жирной кожи. Глубоко очищает поры, матирует и освежает.', tags:['face','oily'] },
+  { id:32, cat:'face', catLabel:'Жирная кожа', name:'Purifying Tonic',                         vol:'200 мл', price:3752,  oldPrice:5002,  sale:'-25%', img:'/upload/yandexApi/572/hsrolg3t75s6uzj3mem9zcslarjt9knb.jpg', desc:'Очищающий тоник. Нормализует работу сальных желёз, сужает поры.', tags:['face','oily'] },
+  { id:33, cat:'face', catLabel:'Жирная кожа', name:'AHA + BHA Cleanser',                      vol:'150 мл', price:5124,  oldPrice:6832,  sale:'-25%', img:'/upload/yandexApi/a4e/eujb0kluiwyy5ffz5z6uhk3brmlo3sx3.jpg', desc:'Очищающее средство с кислотами. Растворяет загрязнения и предотвращает акне.', tags:['face','oily'] },
+  { id:34, cat:'face', catLabel:'Жирная кожа', name:'AHA + BHA Exfoliator',                    vol:'50 мл',  price:3758,  oldPrice:5368,  sale:'-30%', img:'/upload/yandexApi/834/6hca1e5g1ach1z5thdfcf5ep6uchd40f.jpg', desc:'Профессиональный эксфолиант с кислотами. Обновляет и выравнивает тон кожи.',          tags:['face','oily'], badge:'Хит' },
+  { id:35, cat:'face', catLabel:'Жирная кожа', name:'Enzyme Peeling Powder',                   vol:'50 г',   price:3935,  oldPrice:5246,  sale:'-25%', img:'/upload/yandexApi/248/tersbwgz9nxq7xpjxaq4oe0wvxrf4xfd.jpg', desc:'Энзимная пилинг-пудра. Мягкое химическое отшелушивание для ровного тона.', tags:['face','oily'] },
+  { id:36, cat:'face', catLabel:'Жирная кожа', name:'Light Mattifying Cream',                  vol:'50 мл',  price:4575,  oldPrice:6100,  sale:'-25%', img:'/upload/yandexApi/b1a/twlkwmrswk96uzl9xhfkccq2ryp3bg4h.jpg', desc:'Лёгкий матирующий крем. Контролирует жирный блеск, сужает поры, не забивает.', tags:['face','oily'] },
+  { id:37, cat:'face', catLabel:'Жирная кожа', name:'Regulating Retinol Cream',                vol:'50 мл',  price:5124,  oldPrice:6832,  sale:'-25%', img:'/upload/yandexApi/f0e/2cntfsx4g4uecore86igffe86b3zzrom.jpg', desc:'Регулирующий крем с ретинолом. Уменьшает поры, выравнивает рельеф кожи.', tags:['face','oily'] },
+  { id:38, cat:'face', catLabel:'Жирная кожа', name:'AHA Face Cream',                          vol:'50 мл',  price:4941,  oldPrice:6588,  sale:'-25%', img:'/upload/yandexApi/83e/pn54kl6esi4u5qk3879knni3me8v35ae.jpg', desc:'Крем с AHA-кислотами. Обновляет кожу, устраняет несовершенства и поры.', tags:['face','oily'] },
+  { id:39, cat:'face', catLabel:'Жирная кожа', name:'Purifying BHA Serum',                     vol:'30 мл',  price:5307,  oldPrice:7076,  sale:'-25%', img:'/upload/yandexApi/04c/lwpz97s5yallc63jct53ojqi994iccty.jpg', desc:'Очищающая BHA-сыворотка. Глубоко очищает поры, борется с акне изнутри.', tags:['face','oily'] },
+  { id:40, cat:'face', catLabel:'Жирная кожа', name:'Intense Clearing Mask',                   vol:'75 мл',  price:4758,  oldPrice:6344,  sale:'-25%', img:'/upload/yandexApi/5d0/r9tl1ygs5vyzq5w3gshz4nnevdxftg93.jpg', desc:'Интенсивная очищающая маска. Поглощает излишки себума, устраняет воспаления.', tags:['face','oily'] },
+
+  // === НАБОРЫ ===
+  { id:41, cat:'sets', catLabel:'Набор', name:'Re-Barrier Ceramide Treatment Kit',             price:9394,  oldPrice:13420, sale:'-30%', img:'/upload/yandexApi/e38/pj6m2kf2m66excqh9ukn6ivmzbrdy0m4.jpg', desc:'Набор с церамидами для восстановления барьера кожи. Сыворотка + крем.', tags:['sets','sensitive'] },
+  { id:42, cat:'sets', catLabel:'Набор', name:'Tender Control',                                price:9789,  oldPrice:14396, sale:'-32%', img:'/upload/yandexApi/f8e/ujxmupmp4qhsjtzgamswdpa3fktgl3xt.jpg', desc:'Набор «Нежный контроль» для чувствительной и реактивной кожи.', tags:['sets','sensitive'], badge:'Хит' },
+  { id:43, cat:'sets', catLabel:'Набор', name:'New Skin Architecture',                         price:13771, oldPrice:20252, sale:'-32%', img:'/upload/yandexApi/81f/sbyuwoiou3cfaze7umbyd6t53p02ypgh.jpg', desc:'Набор «Архитектура новой кожи» — интенсивный антивозрастной курс.', tags:['sets','anti-age'], badge:'Хит' },
+  { id:44, cat:'sets', catLabel:'Набор', name:'Regeneration Code',                             price:9292,  oldPrice:13664, sale:'-32%', img:'/upload/yandexApi/2d3/ea631pwcjsqhz39mlk9m8p18epbmye8g.jpg', desc:'«Код регенерации». Глубокое увлажнение и антивозрастной уход для зоны глаз.', tags:['sets','anti-age'] },
+  { id:45, cat:'sets', catLabel:'Набор', name:'Soft Radiance',                                 price:9955,  oldPrice:14640, sale:'-32%', img:'/upload/yandexApi/e1e/o5w70zvjhiklvcyv4k6u5xtun4xdasjq.jpg', desc:'Набор «Мягкое сияние» — для ровного тона и здорового блеска кожи.', tags:['sets','hydration'] },
+  { id:46, cat:'sets', catLabel:'Набор', name:'Deep Regeneration',                             price:8296,  oldPrice:12200, sale:'-32%', img:'/upload/yandexApi/580/0ca4q4ylo967en9smx7rfv6cnnnmavus.jpg', desc:'Набор «Глубокая регенерация». Питательные формулы для зрелой и сухой кожи.', tags:['sets','anti-age'] },
+  { id:47, cat:'sets', catLabel:'Набор', name:'Balance of Purity',                             price:8462,  oldPrice:12444, sale:'-32%', img:'/upload/yandexApi/8f5/5vtsz41fz53c0t3953xotm8y1wwa2r4g.jpg', desc:'Набор «Баланс чистоты» для жирной и комбинированной кожи. Очищение + уход.', tags:['sets','oily'] },
+  { id:48, cat:'sets', catLabel:'Набор', name:'Pure Renewal Formula',                          price:5061,  oldPrice:7442,  sale:'-32%', img:'/upload/yandexApi/02c/nm6jf5b1eipwd07rfivz7ik8a0hyauyi.jpg', desc:'«Формула обновления». Обновляет и выравнивает тон кожи за курс применения.', tags:['sets'] },
+  { id:49, cat:'sets', catLabel:'Набор', name:'No-Filter Perfection',                          price:5309,  oldPrice:7808,  sale:'-32%', img:'/upload/yandexApi/354/7igqiwdb435xc2ez33jeumqm55tce8xk.jpg', desc:'«Совершенство без фильтра». Для идеально ровного и сияющего тона кожи.', tags:['sets'] },
+  { id:50, cat:'sets', catLabel:'Набор', name:'The Art of Flawless Skin',                      price:6222,  oldPrice:9150,  sale:'-32%', img:'/upload/yandexApi/b1c/aqbi5t5c076sqjugxv3pgeoy9470uoni.jpg', desc:'«Искусство безупречной кожи». Профессиональный уход в домашних условиях.', tags:['sets'], badge:'Хит' },
+  { id:51, cat:'sets', catLabel:'Набор', name:'Triple Action Skin Rejuvenation System',        price:16294, oldPrice:22320, sale:'-27%', img:'/upload/yandexApi/ba8/9pqxzdj53vfqkkah2kuz2oyvlfp7qbaj.jpg', desc:'Система тройного омоложения. Трёхшаговый профессиональный антивозрастной курс.', tags:['sets','anti-age'], badge:'Новинка', badgeType:'new' },
+  { id:52, cat:'sets', catLabel:'Набор', name:'Energy of Youth',                               price:9292,  oldPrice:13664, sale:'-32%', img:'/upload/yandexApi/57a/fi54b7h6o5gvxtmzx4ilmgqccd313v2q.jpg', desc:'«Энергия молодости». Активирует клеточное обновление и восстанавливает тургор.', tags:['sets','anti-age'] },
+];
+
+let currentFilter = 'all';
+let shownCount = 12;
+const BATCH = 8;
+
+function getFilteredProducts() {
+  if (currentFilter === 'all') return PRODUCTS;
+  return PRODUCTS.filter(p => p.tags.includes(currentFilter));
+}
+
+function formatPrice(n) {
+  return n.toLocaleString('ru-RU') + ' ₽';
+}
+
+function placeholderSVG(name) {
+  return `<div class="product-placeholder">
+    <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="10" y="4" width="28" height="40" rx="4" stroke="#b0a090" stroke-width="2"/>
+      <rect x="18" y="4" width="12" height="6" rx="2" stroke="#b0a090" stroke-width="2"/>
+      <line x1="16" y1="18" x2="32" y2="18" stroke="#b0a090" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="16" y1="23" x2="32" y2="23" stroke="#b0a090" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="16" y1="28" x2="26" y2="28" stroke="#b0a090" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>
+    <div style="margin-top:6px;font-size:11px;line-height:1.3;">${name}</div>
+  </div>`;
+}
+
+function renderCard(p) {
+  const badge = p.badge
+    ? `<div class="product-badge ${p.badgeType === 'new' ? 'new' : ''}">${p.badge}</div>`
+    : (p.sale ? `<div class="product-badge">${p.sale}</div>` : '');
+  const priceOld = p.oldPrice
+    ? `<span class="product-price-old">${formatPrice(p.oldPrice)}</span>`
+    : '';
+  const saleBadge = p.sale && !p.badge
+    ? `<span class="product-price-sale">${p.sale}</span>`
+    : '';
+  const volHtml = p.vol ? `<div class="product-volume">${p.vol}</div>` : '';
+  const safeName = p.name.replace(/'/g,"\\'");
+  return `<div class="product-card" data-category="${p.cat}" data-tags="${p.tags.join(',')}">
+    <div class="product-img">
+      ${badge}
+      <div class="product-img-inner">
+        <img src="${BASE_IMG}${p.img}" alt="${p.name}" loading="lazy"
+             onerror="this.parentNode.innerHTML='<div style=\\'display:flex;flex-direction:column;align-items:center;color:#b0a090;font-size:11px;padding:12px;text-align:center\\'><svg viewBox=\\'0 0 48 48\\' fill=\\'none\\' width=\\'40\\' height=\\'40\\'><rect x=\\'10\\' y=\\'4\\' width=\\'28\\' height=\\'40\\' rx=\\'4\\' stroke=\\'#b0a090\\' stroke-width=\\'2\\'/></rect></svg><span style=\\'margin-top:6px\\'>${p.name}</span></div>'">
+      </div>
+    </div>
+    <div class="product-body">
+      <div class="product-cat">${p.catLabel}</div>
+      <div class="product-name">${p.name}</div>
+      <div class="product-desc">${p.desc}</div>
+      ${volHtml}
+      <div class="product-price-row">
+        <span class="product-price">${formatPrice(p.price)}</span>
+        ${priceOld}
+        ${saleBadge}
+      </div>
+      <a href="https://ozon.ru/s/room-29-2261891" target="_blank" rel="noopener"
+         style="display:flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:9px;border-radius:6px;background:var(--c-ozon);color:#fff;font-size:13px;font-weight:600;margin-bottom:7px;transition:var(--transition);"
+         onmouseover="this.style.background='var(--c-ozon-hover)'" onmouseout="this.style.background='var(--c-ozon)'">
+        <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M6 2h12a2 2 0 012 2v1H4V4a2 2 0 012-2zM3 7h18l-1.5 11a2 2 0 01-1.99 1.8H6.49A2 2 0 014.5 18L3 7z"/></svg>
+        Купить на Ozon
+      </a>
+      <button class="btn-add-cart" id="cart-card-${p.id}" onclick="addToCart(${p.id})">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M6 2h12a2 2 0 012 2v1H4V4a2 2 0 012-2zM3 7h18l-1.5 11a2 2 0 01-1.99 1.8H6.49A2 2 0 014.5 18L3 7z"/></svg>
+        В корзину
+      </button>
+    </div>
+  </div>`;
+}
+
+function renderProducts() {
+  const grid = document.getElementById('products-grid');
+  const wrap = document.getElementById('load-more-wrap');
+  const filtered = getFilteredProducts();
+  const slice = filtered.slice(0, shownCount);
+  grid.innerHTML = slice.map(renderCard).join('');
+  wrap.style.display = filtered.length > shownCount ? 'block' : 'none';
+}
+
+function filterProducts(cat, btn) {
+  currentFilter = cat;
+  shownCount = 12;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderProducts();
+}
+
+function loadMore() {
+  shownCount += BATCH;
+  renderProducts();
+}
+
+// ===== TELEGRAM CONFIG — ВСТАВЬТЕ СВОИ ДАННЫЕ =====
+const TG_TOKEN   = '8398590521:AAHiS2c0FOhcvv2uNS4hN0_Pc7w1BiRaFBo';
+const TG_CHAT_ID = '522554961';
+
+function sendToTelegram(text) {
+  if (TG_TOKEN === 'ВАШ_TOKEN') return; // не отправлять пока не заполнено
+  fetch('https://api.telegram.org/bot' + TG_TOKEN + '/sendMessage', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      chat_id: TG_CHAT_ID,
+      text: text,
+      parse_mode: 'HTML'
+    })
+  }).catch(function(){});
+}
+
+// ===== MODAL =====
+function openModal(productName) {
+  document.getElementById('modal-product-name').textContent = productName;
+  document.getElementById('modal-overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(e) {
+  if (e.target === document.getElementById('modal-overlay')) closeModalBtn();
+}
+function closeModalBtn() {
+  document.getElementById('modal-overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function submitModal(e) {
+  e.preventDefault();
+  const name    = document.getElementById('modal-name').value.trim();
+  const phone   = document.getElementById('modal-phone').value.trim();
+  const product = document.getElementById('modal-product-name').textContent.trim();
+  sendToTelegram(
+    '🛒 <b>Новый заказ с сайта</b>\n\n' +
+    '👤 Имя: ' + name + '\n' +
+    '📞 Телефон: ' + phone + '\n' +
+    '📦 Товар: ' + product
+  );
+  closeModalBtn();
+  showNotification('✓ Заявка принята! Мы перезвоним вам.');
+}
+
+// ===== CONTACT FORM =====
+function submitForm(e) {
+  e.preventDefault();
+  let valid = true;
+  const name    = document.getElementById('f-name');
+  const phone   = document.getElementById('f-phone');
+  const subject = document.getElementById('f-subject');
+  const message = document.getElementById('f-message');
+  const fgName  = document.getElementById('fg-name');
+  const fgPhone = document.getElementById('fg-phone');
+
+  fgName.classList.remove('has-error');
+  fgPhone.classList.remove('has-error');
+
+  if (!name.value.trim() || name.value.trim().length < 2) {
+    fgName.classList.add('has-error');
+    valid = false;
+  }
+  const phoneVal = phone.value.replace(/\D/g,'');
+  if (phoneVal.length < 10) {
+    fgPhone.classList.add('has-error');
+    valid = false;
+  }
+  if (!valid) return;
+
+  sendToTelegram(
+    '📩 <b>Новая заявка с сайта</b>\n\n' +
+    '👤 Имя: ' + name.value.trim() + '\n' +
+    '📞 Телефон: ' + phone.value.trim() + '\n' +
+    (subject && subject.value ? '📋 Тема: ' + subject.value + '\n' : '') +
+    (message && message.value.trim() ? '💬 Сообщение: ' + message.value.trim() : '')
+  );
+
+  document.getElementById('contact-form').style.display = 'none';
+  document.getElementById('form-success').style.display = 'block';
+}
+
+// ===== NAVIGATION =====
+function toggleNav() {
+  const nav = document.getElementById('nav');
+  nav.classList.toggle('open');
+}
+// Close nav on link click
+document.querySelectorAll('#nav a').forEach(a => {
+  a.addEventListener('click', () => {
+    document.getElementById('nav').classList.remove('open');
+  });
+});
+
+// ===== ANIMALS FUND COUNTER =====
+(function() {
+  const counters = document.querySelectorAll('.animals-counter-num[data-target]');
+  if (!counters.length) return;
+  const ease = (t) => t < 0.5 ? 2*t*t : -1+(4-2*t)*t;
+  function animateCounter(el) {
+    const target = parseInt(el.dataset.target, 10);
+    const dur = 1800;
+    const start = performance.now();
+    el.classList.add('visible');
+    function tick(now) {
+      const p = Math.min((now - start) / dur, 1);
+      el.textContent = Math.round(ease(p) * target).toLocaleString('ru');
+      if (p < 1) requestAnimationFrame(tick);
+      else el.textContent = target.toLocaleString('ru') + (target >= 100 ? '+' : '');
+    }
+    requestAnimationFrame(tick);
+  }
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { animateCounter(e.target); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.4 });
+  counters.forEach(el => io.observe(el));
+})();
+
+// ===== SCROLL TOP =====
+const scrollBtn = document.getElementById('scrolltop');
+window.addEventListener('scroll', () => {
+  scrollBtn.classList.toggle('visible', window.scrollY > 400);
+});
+
+// ===== NOTIFICATION =====
+function showNotification(text) {
+  const n = document.getElementById('notification');
+  n.textContent = text;
+  n.classList.add('show');
+  setTimeout(() => n.classList.remove('show'), 3500);
+}
+
+// ===== PHONE MASK =====
+document.querySelectorAll('input[type=tel], #cart-phone').forEach(inp => {
+  inp.addEventListener('input', function() {
+    let v = this.value.replace(/\D/g,'');
+    if (v.startsWith('8')) v = '7' + v.slice(1);
+    if (v.startsWith('7') && v.length > 1) {
+      let m = '+7';
+      if (v.length > 1) m += ' ' + v.slice(1,4);
+      if (v.length > 4) m += ' ' + v.slice(4,7);
+      if (v.length > 7) m += '-' + v.slice(7,9);
+      if (v.length > 9) m += '-' + v.slice(9,11);
+      this.value = m;
+    }
+  });
+});
+
+// ===== CART STATE =====
+let cart = JSON.parse(localStorage.getItem('jc_cart') || '[]');
+
+function saveCart() {
+  localStorage.setItem('jc_cart', JSON.stringify(cart));
+}
+
+function getCartTotal() {
+  return cart.reduce(function(s, i){ return s + i.price * i.qty; }, 0);
+}
+
+function updateCartBadge() {
+  var total = cart.reduce(function(s, i){ return s + i.qty; }, 0);
+  var badge = document.getElementById('cart-badge');
+  if (badge) {
+    badge.textContent = total;
+    badge.classList.toggle('show', total > 0);
+  }
+}
+
+function addToCart(id) {
+  var product = PRODUCTS.find(function(p){ return p.id === id; });
+  if (!product) return;
+  var existing = cart.find(function(i){ return i.id === id; });
+  if (existing) {
+    existing.qty++;
+  } else {
+    cart.push({ id: product.id, name: product.name, price: product.price,
+                img: product.img, vol: product.vol || '', qty: 1 });
+  }
+  saveCart();
+  updateCartBadge();
+  refreshCardButtons();
+  showNotification('✓ ' + product.name.substring(0,28) + '... добавлен в корзину');
+}
+
+function removeFromCart(id) {
+  cart = cart.filter(function(i){ return i.id !== id; });
+  saveCart();
+  updateCartBadge();
+  renderCartItems();
+  refreshCardButtons();
+}
+
+function updateQty(id, delta) {
+  var item = cart.find(function(i){ return i.id === id; });
+  if (!item) return;
+  item.qty += delta;
+  if (item.qty <= 0) { removeFromCart(id); return; }
+  saveCart();
+  updateCartBadge();
+  renderCartItems();
+}
+
+function refreshCardButtons() {
+  cart.forEach(function(item) {
+    var btn = document.getElementById('cart-card-' + item.id);
+    if (!btn) return;
+    btn.classList.add('in-cart');
+    btn.innerHTML =
+      '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20 6L9 17l-5-5"/></svg> В корзине (' + item.qty + ')';
+  });
+}
+
+function renderCartItems() {
+  var container = document.getElementById('cart-items');
+  var empty     = document.getElementById('cart-empty');
+  var footer    = document.getElementById('cart-footer');
+  var totalEl   = document.getElementById('cart-total');
+  if (!container) return;
+
+  if (cart.length === 0) {
+    container.innerHTML = '';
+    empty.style.display  = 'flex';
+    footer.style.display = 'none';
+    return;
+  }
+  empty.style.display  = 'none';
+  footer.style.display = 'block';
+
+  container.innerHTML = cart.map(function(item) {
+    return '<div class="cart-item">' +
+      '<img class="cart-item-img" src="' + BASE_IMG + item.img + '" alt="' + item.name + '" ' +
+           'onerror="this.style.opacity=\'0\'">' +
+      '<div>' +
+        '<div class="cart-item-name">' + item.name + '</div>' +
+        (item.vol ? '<div class="cart-item-vol">' + item.vol + '</div>' : '') +
+        '<div class="cart-item-price">' + formatPrice(item.price * item.qty) + '</div>' +
+        '<div class="cart-item-unit">' + formatPrice(item.price) + ' × ' + item.qty + '</div>' +
+      '</div>' +
+      '<div class="cart-item-controls">' +
+        '<div class="qty-row">' +
+          '<button class="qty-btn" onclick="updateQty(' + item.id + ',-1)">−</button>' +
+          '<span class="qty-val">' + item.qty + '</span>' +
+          '<button class="qty-btn" onclick="updateQty(' + item.id + ',1)">+</button>' +
+        '</div>' +
+        '<button class="cart-item-del" onclick="removeFromCart(' + item.id + ')" title="Удалить">' +
+          '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>' +
+        '</button>' +
+      '</div>' +
+    '</div>';
+  }).join('');
+
+  totalEl.textContent = formatPrice(getCartTotal());
+}
+
+function openCart() {
+  document.getElementById('cart-overlay').classList.add('open');
+  document.getElementById('cart-drawer').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  renderCartItems();
+}
+
+function closeCart() {
+  document.getElementById('cart-overlay').classList.remove('open');
+  document.getElementById('cart-drawer').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function submitCart(e) {
+  e.preventDefault();
+  if (cart.length === 0) return;
+  var name  = document.getElementById('cart-name').value.trim();
+  var phone = document.getElementById('cart-phone').value.trim();
+
+  var itemsList = cart.map(function(i) {
+    return '• ' + i.name + (i.vol ? ' (' + i.vol + ')' : '') +
+           ' × ' + i.qty + ' — ' + formatPrice(i.price * i.qty);
+  }).join('\n');
+
+  sendToTelegram(
+    '🛒 <b>Новый заказ с сайта</b>\n\n' +
+    '👤 Имя: ' + name + '\n' +
+    '📞 Телефон: ' + phone + '\n\n' +
+    '📦 <b>Состав заказа:</b>\n' + itemsList + '\n\n' +
+    '💰 <b>Итого: ' + formatPrice(getCartTotal()) + '</b>'
+  );
+
+  // Очистка
+  cart = [];
+  saveCart();
+  updateCartBadge();
+  refreshCardButtons();
+  // Сброс всех кнопок "В корзине" на карточках
+  document.querySelectorAll('.btn-add-cart.in-cart').forEach(function(btn) {
+    var id = parseInt(btn.id.replace('cart-card-',''));
+    btn.classList.remove('in-cart');
+    btn.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M6 2h12a2 2 0 012 2v1H4V4a2 2 0 012-2zM3 7h18l-1.5 11a2 2 0 01-1.99 1.8H6.49A2 2 0 014.5 18L3 7z"/></svg> В корзину';
+  });
+
+  // Показываем успех
+  document.getElementById('cart-form').style.display = 'none';
+  document.getElementById('cart-success').style.display = 'block';
+
+  setTimeout(function() {
+    closeCart();
+    setTimeout(function() {
+      document.getElementById('cart-form').style.display = 'flex';
+      document.getElementById('cart-success').style.display = 'none';
+      document.getElementById('cart-name').value = '';
+      document.getElementById('cart-phone').value = '';
+    }, 400);
+  }, 2800);
+}
+
+// ===== INIT =====
+renderProducts();
+updateCartBadge();
+
+// ===== HEADER: SCROLL-AWARE =====
+(function() {
+  const hdr = document.getElementById('header');
+  function onScroll() {
+    hdr.classList.toggle('scrolled', window.scrollY > 40);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+
+// ===== HEADER: ACTIVE NAV HIGHLIGHT =====
+(function() {
+  const sections = ['catalog','about','benefits','trust','contacts'];
+  const links = document.querySelectorAll('#nav a');
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const id = e.target.id;
+        links.forEach(l => {
+          l.classList.toggle('active', l.getAttribute('href') === '#' + id);
+        });
+      }
+    });
+  }, { threshold: 0.35, rootMargin: '-60px 0px -40% 0px' });
+  sections.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) io.observe(el);
+  });
+})();
+
+// ===== BURGER: ANIMATED X =====
+(function() {
+  const burger = document.getElementById('burger');
+  if (!burger) return;
+  const origToggle = window.toggleNav;
+  window.toggleNav = function() {
+    burger.classList.toggle('open');
+    if (origToggle) origToggle();
+  };
+  // close on outside click
+  document.addEventListener('click', e => {
+    if (!burger.contains(e.target) && !document.getElementById('nav').contains(e.target)) {
+      burger.classList.remove('open');
+      document.getElementById('nav').classList.remove('open');
+    }
+  });
+})();
+</script>
+
+<!--
+===========================================
+  СПИСОК МЕСТ ДЛЯ ЗАМЕНЫ ССЫЛОК НА СОЦСЕТИ
+===========================================
+
+1. Instagram (floating button) — строка ~140:
+   href="https://www.instagram.com/kristinjenkins1937/"
+   → Заменить на свою страницу Instagram
+
+2. Telegram (floating button) — строка ~150:
+   href="https://t.me/"
+   → Вставить: https://t.me/ВАШ_НИКНЕЙМ
+
+3. YouTube (floating button) — строка ~160:
+   href="https://youtube.com/"
+   → Вставить URL вашего канала YouTube
+
+4. TikTok (floating button) — строка ~170:
+   href="https://tiktok.com/"
+   → Вставить: https://www.tiktok.com/@ВАШ_НИКНЕЙМ
+
+5. Instagram (footer) — строка ~366:
+   href="https://www.instagram.com/kristinjenkins1937/"
+   → Та же ссылка или другая
+
+6. Telegram (footer) — строка ~373:
+   href="https://t.me/"
+   → Вставить ссылку на Telegram
+
+7. YouTube (footer) — строка ~380:
+   href="https://youtube.com/"
+   → Вставить URL канала
+
+8. TikTok (footer) — строка ~387:
+   href="https://tiktok.com/"
+   → Вставить ссылку TikTok
+
+Ссылка Ozon (уже вставлена во всех 3 местах):
+   https://ozon.ru/s/room-29-2261891
+   → Topbar, Header, Hero, Trust-блок, Contacts, Footer
+
+Телефоны (уже везде):
+   +7 977 147-23-31
+   +7 980 198-02-88
+===========================================
+-->
+</body>
+</html>
